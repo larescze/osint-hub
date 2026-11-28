@@ -73,6 +73,7 @@
 			"accessibility": true,
 			"accessibility_note": "Paid or restricted access",
 			"API": true,
+			"API_note": "free accounts have a limited API plan",
 			"services": true,
 			"CVE": true,
 			"CVE_note": "Paid or restricted access",
@@ -81,7 +82,7 @@
 		{
 			"name": "Censys",
 			"categories": ["IP", "D", "GEO", "OS", "P", "SV", "V", "C"],
-			"link": "https://search.censys.io/",
+			"link": "https://platform.censys.io/home",
 			"open_source": false,
 			"accessibility": true,
 			"accessibility_note": "Paid or restricted access",
@@ -160,7 +161,7 @@
 			"name": "Netlas",
 			"categories": ["IP", "D", "GEO", "P", "SV", "V", "C", "H", "T", "ISP"],
 			"link": "https://netlas.io/",
-			"open_source": true,
+			"open_source": false,
 			"accessibility": true,
 			"accessibility_note": "Paid or restricted access",
 			"API": true,
@@ -174,8 +175,8 @@
 			"categories": ["IP", "GEO", "OS", "P", "V", "ISP", "H", "SV", "T"],
 			"link": "https://odin.io/",
 			"open_source": false,
-			"accessibility": false,
-			"accessibility_note": "Paid or restricted access",
+			"accessibility": true,
+			"accessibility_note": "free plan with 50 host searches per month",
 			"API": true,
 			"API_note": "Paid or restricted access",
 			"services": true,
@@ -193,6 +194,19 @@
 			"services": false,
 			"CVE": false,
 			"description": "Open-source threat intelligence for network entities"
+		},
+		{
+			"name": "Criminal IP",
+			"categories": ["IP", "D", "GEO", "P", "SV", "V", "C", "T", "ISP"],
+			"link": "https://www.criminalip.io/",
+			"open_source": false,
+			"accessibility": true,
+			"accessibility_note": "Paid or restricted access",
+			"API": true,
+			"API_note": "Paid or restricted access",
+			"services": true,
+			"CVE": true,
+			"description": "CTI search engine for internet-exposed assets with risk scoring"
 		}
 	]
 }
