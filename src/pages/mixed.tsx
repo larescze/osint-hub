@@ -122,6 +122,8 @@ export default function MixedPage() {
 		<PageLayout title="Mixed" subtitle="Assorted OSINT resources">
 			<DataTable<MixedRecord>
 				data={filteredRecords}
+				selectedCategories={selectedCategoriesUpper}
+				onSelectedCategoriesChange={setSelectedCategoriesUpper}
 				columns={columns}
 				categoryMeta={categoryMeta}
 				stickyHeader

@@ -117,6 +117,8 @@ export default function IndexedInternet() {
 		>
 			<DataTable<IndexedInternetRecord>
 				data={filteredRecords}
+				selectedCategories={selectedCategoriesUpper}
+				onSelectedCategoriesChange={setSelectedCategoriesUpper}
 				columns={columns}
 				categoryMeta={categoryMeta}
 				stickyHeader

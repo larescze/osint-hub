@@ -18,8 +18,9 @@ import {
 	MagnifyingGlassIcon,
 } from '@heroicons/react/24/outline'
 import { twMerge } from 'tailwind-merge'
-import FullTextSearch from "./full-text-search"
-import { useFullTextSearch } from "../hooks/useFullTextSearch"
+import FullTextSearch from './full-text-search'
+import CategoryFilterTags from './category-filter-tags'
+import { useFullTextSearch } from '../hooks/useFullTextSearch'
 
 type ColumnType = 'text' | 'link' | 'tags' | 'status' | 'array'
 
@@ -51,6 +52,9 @@ export type DataTableProps<T extends object> = {
 	scrollContainerSelector?: string // CSS selector for scroll container that affects header position (defaults to 'main')
 	initialSorting?: SortingState
 	onSortingChange?: (sorting: SortingState) => void
+	// When both are provided, a category tag filter is shown in the header
+	selectedCategories?: Set<string> // uppercase codes
+	onSelectedCategoriesChange?: (next: Set<string>) => void
 }
 
 const DEFAULT_STATUS_ORDER: Record<'yes' | 'no' | 'na', number> = {
@@ -80,11 +84,13 @@ export default function DataTable<T extends object>(props: DataTableProps<T>) {
 		scrollContainerSelector = 'main',
 		initialSorting = [],
 		onSortingChange,
+		selectedCategories,
+		onSelectedCategoriesChange,
 	} = props
 	const columnHelper = createColumnHelper<T>()
 
 	const [sorting, setSorting] = useState<SortingState>(initialSorting)
-	const {searchQuery, setSearchQuery, filteredData} = useFullTextSearch(data);
+	const { searchQuery, setSearchQuery, filteredData } = useFullTextSearch(data)
 	const headerRef = useRef<HTMLTableSectionElement | null>(null)
 	const stickyHeaderRef = useRef<HTMLDivElement | null>(null)
 	const tableContainerRef = useRef<HTMLDivElement | null>(null)
@@ -166,7 +172,7 @@ export default function DataTable<T extends object>(props: DataTableProps<T>) {
 						className={twMerge(
 							`px-6 h-[40px] uppercase ${
 								spec.type === 'tags'
-									? 'text-left'
+									? 'text-left w-full'
 									: spec.type === 'status'
 										? 'text-center'
 										: 'text-center'
@@ -351,7 +357,18 @@ export default function DataTable<T extends object>(props: DataTableProps<T>) {
 
 	return (
 		<div className="bg-white rounded-lg shadow border border-gray-200">
-			<FullTextSearch query={searchQuery} onQueryChange={setSearchQuery} />
+			<div className="flex items-start gap-4 border-b border-gray-200 bg-gray-50 p-4">
+				{selectedCategories && onSelectedCategoriesChange && (
+					<CategoryFilterTags
+						categoryMeta={categoryMeta}
+						selected={selectedCategories}
+						onChange={onSelectedCategoriesChange}
+					/>
+				)}
+				<div className="w-64 shrink-0">
+					<FullTextSearch query={searchQuery} onQueryChange={setSearchQuery} />
+				</div>
+			</div>
 			{stickyHeader && (
 				<div
 					className={`
