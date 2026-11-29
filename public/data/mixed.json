@@ -293,6 +293,17 @@
 			"API_note": "Paid or restricted access",
 			"maintained": true,
 			"description": "Finds accounts linked to an email, username or domain"
+		},
+		{
+			"name": "SpiderFoot.tools",
+			"categories": ["IP", "+"],
+			"link": "https://spiderfoot.tools/",
+			"open_source": true,
+			"accessibility": true,
+			"API": true,
+			"services": false,
+			"CVE": false,
+			"description": "Browser-based interface that can investigate usernames, domains, and IP addresses."
 		}
 	]
 }
