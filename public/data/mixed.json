@@ -304,6 +304,17 @@
 			"services": false,
 			"CVE": false,
 			"description": "Browser-based interface that can investigate usernames, domains, and IP addresses."
+		},
+		{
+			"name": "IntelligenceX",
+			"categories": ["IP", "D"],
+			"link": "https://intelx.io/",
+			"open_source": false,
+			"accessibility": true,
+			"API": true,
+			"services": false,
+			"CVE": false,
+			"description": "An OSINT search engine that indexes breached data, leaks, and historical internet records to help uncover hidden links and exposed information."
 		}
 	]
 }
