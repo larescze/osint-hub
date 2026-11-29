@@ -195,19 +195,6 @@
 			"description": "Open-source threat intelligence for network entities"
 		},
 		{
-			"name": "IPinfo",
-			"categories": ["IP", "GEO", "ISP"],
-			"link": "https://ipinfo.io/",
-			"open_source": false,
-			"accessibility": true,
-			"accessibility_note": "Paid or restricted access",
-			"API": true,
-			"API_note": "Paid or restricted access",
-			"services": false,
-			"CVE": false,
-			"description": "A fast, reliable tool for looking up IP addresses and getting key details like location, ISP, and network ownership."
-		},
-		{
 			"name": "PhishTank",
 			"categories": ["IP", "D"],
 			"link": "https://www.phishtank.com/",
