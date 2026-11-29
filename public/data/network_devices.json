@@ -343,17 +343,6 @@
 			"description": "A search engine for website source code that indexes HTML, JavaScript, and CSS across roughly 131 million homepage domains."
 		},
 		{
-			"name": "SpiderFoot.tools",
-			"categories": ["IP", "+"],
-			"link": "https://spiderfoot.tools/",
-			"open_source": true,
-			"accessibility": true,
-			"API": true,
-			"services": false,
-			"CVE": false,
-			"description": "Browser-based interface that can investigate usernames, domains, and IP addresses."
-		},
-		{
 			"name": "ActiveDNS",
 			"categories": ["D", "IP", "H", "ISP", "GEO"],
 			"link": "https://activedns.net/",
