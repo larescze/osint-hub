@@ -364,6 +364,19 @@
 			"API_note": "Paid or restricted access",
 			"maintained": true,
 			"description": "A website technology profiling and internet research platform that identifies technologies used by websites."
+		},
+		{
+			"name": "IPinfo",
+			"categories": ["IP", "GEO", "ISP"],
+			"link": "https://ipinfo.io/",
+			"open_source": false,
+			"accessibility": true,
+			"accessibility_note": "Paid or restricted access",
+			"API": true,
+			"API_note": "Paid or restricted access",
+			"services": false,
+			"CVE": false,
+			"description": "A fast, reliable tool for looking up IP addresses and getting key details like location, ISP, and network ownership."
 		}
 	]	
 }
