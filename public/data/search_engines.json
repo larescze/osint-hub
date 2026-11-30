@@ -312,9 +312,6 @@
 			"name": "SearchWebCode",
 			"categories": ["Q", "SW", "ITX", "D", "F", "P"],
 			"link": "https://www.searchwebcode.com/",
-			"open_source": false,
-			"accessibility": true,
-			"accessibility_note": "Paid or restricted access",
 			"API": true,
 			"description": "A search engine for website source code that indexes HTML, JavaScript, and CSS across roughly 131 million homepage domains."
 		}
