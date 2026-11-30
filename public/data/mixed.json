@@ -365,6 +365,17 @@
 			"API": false,
 			"maintained": true,
 			"description": "A browser-based toolkit for checking browser fingerprints, IP addresses, and network signals."
+		},
+		{
+			"name": "Codename Sonar",
+			"categories": ["O", "FS", "+"],
+			"link": "https://codenamesonar.app/",
+			"open_source": false,
+			"accessibility": true,
+			"accessibility_note": "Paid or restricted access",
+			"API": true,
+			"maintained": true,
+			"description": "A browser-based defensive reconnaissance suite for blue-team operators and authorised penetration testers."
 		}
 	]
 }
