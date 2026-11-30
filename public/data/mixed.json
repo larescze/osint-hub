@@ -315,6 +315,17 @@
 			"services": false,
 			"CVE": false,
 			"description": "An OSINT search engine that indexes breached data, leaks, and historical internet records to help uncover hidden links and exposed information."
+		},	
+		{
+			"name": "BotScout",
+			"categories": ["IP", "E"],
+			"link": "https://botscout.com/search.html",
+			"open_source": false,
+			"accessibility": true,
+			"API": true,
+			"services": false,
+			"CVE": false,
+			"description": "A bot-signature lookup service that checks names, email addresses & IP addresses against a database of previously identified bot activity."
 		}
 	]
 }
