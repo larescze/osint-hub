@@ -374,8 +374,7 @@
 			"accessibility_note": "Paid or restricted access",
 			"API": true,
 			"API_note": "Paid or restricted access",
-			"services": false,
-			"CVE": false,
+			"maintained": true,
 			"description": "A fast, reliable tool for looking up IP addresses and getting key details like location, ISP, and network ownership."
 		},
 		{
@@ -385,8 +384,7 @@
 			"open_source": true,
 			"accessibility": true,
 			"API": false,
-			"services": false,
-			"CVE": false,
+			"maintained": true,
 			"description": "A fast, browser-based OSINT tool for uncovering infrastructure linked to a domain."
 		},
 		{
@@ -396,9 +394,40 @@
 			"open_source": false,
 			"accessibility": true,
 			"API": false,
-			"services": false,
-			"CVE": false,
+			"maintained": true,
 			"description": "Webtool that checks whether an IP address or domain appears on public DNS-based blacklists (DNSBLs)."
+		},
+		{
+			"name": "NERD",
+			"categories": ["IP", "O"],
+			"link": "https://nerd.cesnet.cz/",
+			"open_source": true,
+			"accessibility": true,
+			"API": true,
+			"API_note": "Paid or restricted access",
+			"maintained": true,
+			"description": "Open-source threat intelligence for network entities"
+		},
+		{
+			"name": "Tiny Scan",
+			"categories": ["D", "IP", "C", "O"],
+			"link": "https://www.tiny-scan.com/",
+			"open_source": false,
+			"accessibility": true,
+			"API": false,
+			"maintained": true,
+			"description": "Scans a website, pulling valuable information including SSL certificates, records, web technologies and HTTP headers in an easy-to-use web interface."
+		},
+		{
+			"name": "ActiveDNS",
+			"categories": ["D", "IP"],
+			"link": "https://activedns.net/",
+			"open_source": false,
+			"accessibility": true,
+			"API": true,
+			"API_note": "Paid or restricted access",
+			"maintained": true,
+			"description": "A free online service for exploring DNS records by CIDR, ASN or domain wildcards."
 		}
 	]	
 }
