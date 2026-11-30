@@ -301,8 +301,7 @@
 			"open_source": true,
 			"accessibility": true,
 			"API": true,
-			"services": false,
-			"CVE": false,
+			"maintained": true,
 			"description": "Browser-based interface that can investigate usernames, domains, and IP addresses."
 		},
 		{
@@ -312,20 +311,8 @@
 			"open_source": false,
 			"accessibility": true,
 			"API": true,
-			"services": false,
-			"CVE": false,
+			"maintained": true,
 			"description": "An OSINT search engine that indexes breached data, leaks, and historical internet records to help uncover hidden links and exposed information."
-		},	
-		{
-			"name": "BotScout",
-			"categories": ["IP", "E"],
-			"link": "https://botscout.com/search.html",
-			"open_source": false,
-			"accessibility": true,
-			"API": true,
-			"services": false,
-			"CVE": false,
-			"description": "A bot-signature lookup service that checks names, email addresses & IP addresses against a database of previously identified bot activity."
 		},
 		{
 			"name": "SynapsInt",
@@ -334,8 +321,7 @@
 			"open_source": false,
 			"accessibility": true,
 			"API": true,
-			"services": false,
-			"CVE": true,
+			"maintained": true,
 			"description": "A web-based search platform that aggregates publicly available data about people, organisations, domains, IP addresses, email addresses & other digital identifiers."
 		},
 		{
@@ -346,8 +332,7 @@
 			"accessibility": true,
 			"accessibility_note": "Paid or restricted access",
 			"API": true,
-			"services": false,
-			"CVE": false,
+			"maintained": true,
 			"description": "A browser-based defensive reconnaissance suite for blue-team operators and authorised penetration testers."
 		},
 		{
@@ -357,8 +342,28 @@
 			"open_source": false,
 			"accessibility": true,
 			"API": false,
-			"services": false,
-			"CVE": false,
+			"maintained": true,
+			"description": "A browser-based toolkit for checking browser fingerprints, IP addresses, and network signals."
+		},
+		{
+			"name": "XResolver",
+			"categories": ["PI", "O", "GEO", "+"],
+			"link": "https://xresolver.com/",
+			"open_source": false,
+			"accessibility": true,
+			"accessibility_note": "Paid or restricted access",
+			"API": false,
+			"maintained": true,
+			"description": "A gamer-tag and IP intelligence lookup tool linking Xbox and PlayStation usernames to IP addresses collected from public and peer-to-peer gaming sessions."
+		},
+		{
+			"name": "EnvTrace",
+			"categories": ["O", "GEO", "+"],
+			"link": "https://envtrace.net/",
+			"open_source": false,
+			"accessibility": true,
+			"API": false,
+			"maintained": true,
 			"description": "A browser-based toolkit for checking browser fingerprints, IP addresses, and network signals."
 		}
 	]
