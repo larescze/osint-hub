@@ -378,18 +378,8 @@
 			"description": "A fast, reliable tool for looking up IP addresses and getting key details like location, ISP, and network ownership."
 		},
 		{
-			"name": "Domain Digger",
-			"categories": ["IP", "D", "H","ISP", "GEO"],
-			"link": "https://digger.tools/",
-			"open_source": true,
-			"accessibility": true,
-			"API": false,
-			"maintained": true,
-			"description": "A fast, browser-based OSINT tool for uncovering infrastructure linked to a domain."
-		},
-		{
 			"name": "Blacklist Alert",
-			"categories": ["D", "IP", "+"],
+			"categories": ["D", "IP", "O"],
 			"link": "https://blacklistalert.org/",
 			"open_source": false,
 			"accessibility": true,
@@ -438,6 +428,16 @@
 			"API": true,
 			"maintained": true,
 			"description": "An OSINT search engine that indexes breached data, leaks, and historical internet records to help uncover hidden links and exposed information."
+		},
+		{
+			"name": "Domain Digger",
+			"categories": ["D", "IP", "O"],
+			"link": "https://digger.tools/",
+			"open_source": true,
+			"accessibility": true,
+			"API": false,
+			"maintained": true,
+			"description": "A fast, browser-based OSINT tool for uncovering infrastructure linked to a domain."
 		}
 	]	
 }
