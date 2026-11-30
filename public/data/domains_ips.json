@@ -428,6 +428,17 @@
 			"API_note": "Paid or restricted access",
 			"maintained": true,
 			"description": "A free online service for exploring DNS records by CIDR, ASN or domain wildcards."
+		},
+		{
+			"name": "PhishTank",
+			"categories": ["IP", "D"],
+			"link": "https://www.phishtank.com/",
+			"open_source": false,
+			"accessibility": true,
+			"API": true,
+			"services": false,
+			"CVE": false,
+			"description": "An OSINT search engine that indexes breached data, leaks, and historical internet records to help uncover hidden links and exposed information."
 		}
 	]	
 }
