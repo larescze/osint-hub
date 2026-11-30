@@ -296,7 +296,7 @@
 		},
 		{
 			"name": "SpiderFoot.tools",
-			"categories": ["IP", "+"],
+			"categories": ["PI", "E", "O", "CN", "FS", "+"],
 			"link": "https://spiderfoot.tools/",
 			"open_source": true,
 			"accessibility": true,
@@ -306,7 +306,7 @@
 		},
 		{
 			"name": "IntelligenceX",
-			"categories": ["IP", "D"],
+			"categories": ["E", "O", "CN", "FS", "+"],
 			"link": "https://intelx.io/",
 			"open_source": false,
 			"accessibility": true,
