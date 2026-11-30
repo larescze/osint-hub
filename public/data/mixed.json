@@ -326,6 +326,40 @@
 			"services": false,
 			"CVE": false,
 			"description": "A bot-signature lookup service that checks names, email addresses & IP addresses against a database of previously identified bot activity."
+		},
+		{
+			"name": "SynapsInt",
+			"categories": ["E", "O", "CN", "FS", "+"],
+			"link": "https://synapsint.com/",
+			"open_source": false,
+			"accessibility": true,
+			"API": true,
+			"services": false,
+			"CVE": true,
+			"description": "A web-based search platform that aggregates publicly available data about people, organisations, domains, IP addresses, email addresses & other digital identifiers."
+		},
+		{
+			"name": "Codename Sonar",
+			"categories": ["O", "GEO", "FS", "+"],
+			"link": "https://codenamesonar.app/",
+			"open_source": false,
+			"accessibility": true,
+			"accessibility_note": "Paid or restricted access",
+			"API": true,
+			"services": false,
+			"CVE": false,
+			"description": "A browser-based defensive reconnaissance suite for blue-team operators and authorised penetration testers."
+		},
+		{
+			"name": "EnvTrace",
+			"categories": ["O", "GEO", "+"],
+			"link": "https://envtrace.net/",
+			"open_source": false,
+			"accessibility": true,
+			"API": false,
+			"services": false,
+			"CVE": false,
+			"description": "A browser-based toolkit for checking browser fingerprints, IP addresses, and network signals."
 		}
 	]
 }
