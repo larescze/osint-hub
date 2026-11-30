@@ -183,40 +183,6 @@
 			"description": "Internet-scanning search engine"
 		},
 		{
-			"name": "NERD",
-			"categories": ["IP", "H", "GEO", "+", "ISP"],
-			"link": "https://nerd.cesnet.cz/",
-			"open_source": true,
-			"accessibility": true,
-			"API": true,
-			"API_note": "Paid or restricted access",
-			"services": false,
-			"CVE": false,
-			"description": "Open-source threat intelligence for network entities"
-		},
-		{
-			"name": "PhishTank",
-			"categories": ["IP", "D"],
-			"link": "https://www.phishtank.com/",
-			"open_source": false,
-			"accessibility": true,
-			"API": true,
-			"services": false,
-			"CVE": false,
-			"description": "An OSINT search engine that indexes breached data, leaks, and historical internet records to help uncover hidden links and exposed information."
-		},
-		{
-			"name": "Tiny Scan",
-			"categories": ["IP", "D", "GEO", "T", "ISP", "C" , "+"],
-			"link": "https://www.tiny-scan.com/",
-			"open_source": false,
-			"accessibility": true,
-			"API": false,
-			"services": false,
-			"CVE": false,
-			"description": "Scans a website, pulling valuable information including SSL certificates, records, web technologies and HTTP headers in an easy-to-use web interface."
-		},
-		{
 			"name": "Dorky",
 			"categories": ["D", "+"],
 			"link": "https://dork.bugbountyhunting.com/",
@@ -228,18 +194,6 @@
 			"description": "A focused Google dorking and search query builder designed to help quickly generate advanced search queries for uncovering exposed information on the web."
 		},
 		{
-			"name": "XResolver",
-			"categories": ["D", "IP", "GEO", "P", "V", "ISP" , "+"],
-			"link": "https://xresolver.com/",
-			"open_source": false,
-			"accessibility": true,
-			"accessibility_note": "Paid or restricted access",
-			"API": false,
-			"services": false,
-			"CVE": false,
-			"description": "A gamer-tag and IP intelligence lookup tool linking Xbox and PlayStation usernames to IP addresses collected from public and peer-to-peer gaming sessions."
-		},
-		{
 			"name": "ARIN",
 			"categories": ["IP", "ISP" , "+"],
 			"link": "https://www.arin.net/",
@@ -249,64 +203,6 @@
 			"services": false,
 			"CVE": false,
 			"description": "A non-profit, regional internet registry that provides public access to IP address, Autonomous System Number (ASN), and network ownership records for North America."
-		},
-		{
-			"name": "SynapsInt",
-			"categories": ["D", "IP", "ISP", "C", "V", "+"],
-			"link": "https://synapsint.com/",
-			"open_source": false,
-			"accessibility": true,
-			"API": true,
-			"services": false,
-			"CVE": true,
-			"description": "A web-based search platform that aggregates publicly available data about people, organisations, domains, IP addresses, email addresses & other digital identifiers."
-		},
-		{
-			"name": "Codename Sonar",
-			"categories": ["IP", "H", "D", "GEO", "T", "OS", "P", "SV", "V", "C", "+"],
-			"link": "https://codenamesonar.app/",
-			"open_source": false,
-			"accessibility": true,
-			"accessibility_note": "Paid or restricted access",
-			"API": true,
-			"services": false,
-			"CVE": false,
-			"description": "A browser-based defensive reconnaissance suite for blue-team operators and authorised penetration testers."
-		},
-		{
-			"name": "SearchWebCode",
-			"categories": ["T", "D", "+"],
-			"link": "https://www.searchwebcode.com/",
-			"open_source": false,
-			"accessibility": true,
-			"accessibility_note": "Paid or restricted access",
-			"API": true,
-			"services": false,
-			"CVE": false,
-			"description": "A search engine for website source code that indexes HTML, JavaScript, and CSS across roughly 131 million homepage domains."
-		},
-		{
-			"name": "ActiveDNS",
-			"categories": ["D", "IP", "H", "ISP", "GEO"],
-			"link": "https://activedns.net/",
-			"open_source": false,
-			"accessibility": true,
-			"API": true,
-			"API_note": "Paid or restricted access",
-			"services": false,
-			"CVE": false,
-			"description": "A free online service for exploring DNS records by CIDR, ASN or domain wildcards."
-		},
-		{
-			"name": "EnvTrace",
-			"categories": ["IP", "GEO", "ISP", "+"],
-			"link": "https://envtrace.net/",
-			"open_source": false,
-			"accessibility": true,
-			"API": false,
-			"services": false,
-			"CVE": false,
-			"description": "A browser-based toolkit for checking browser fingerprints, IP addresses, and network signals."
 		}
 	]
 }
