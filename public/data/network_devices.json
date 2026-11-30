@@ -206,17 +206,6 @@
 			"description": "An OSINT search engine that indexes breached data, leaks, and historical internet records to help uncover hidden links and exposed information."
 		},
 		{
-			"name": "Domain Digger",
-			"categories": ["IP", "D", "H","ISP", "GEO"],
-			"link": "https://digger.tools/",
-			"open_source": true,
-			"accessibility": true,
-			"API": false,
-			"services": false,
-			"CVE": false,
-			"description": "A fast, browser-based OSINT tool for uncovering infrastructure linked to a domain."
-		},
-		{
 			"name": "Tiny Scan",
 			"categories": ["IP", "D", "GEO", "T", "ISP", "C" , "+"],
 			"link": "https://www.tiny-scan.com/",
@@ -271,28 +260,6 @@
 			"services": false,
 			"CVE": true,
 			"description": "A web-based search platform that aggregates publicly available data about people, organisations, domains, IP addresses, email addresses & other digital identifiers."
-		},
-		{
-			"name": "Blacklist Alert",
-			"categories": ["D", "IP", "+"],
-			"link": "https://blacklistalert.org/",
-			"open_source": false,
-			"accessibility": true,
-			"API": false,
-			"services": false,
-			"CVE": false,
-			"description": "Webtool that checks whether an IP address or domain appears on public DNS-based blacklists (DNSBLs)."
-		},
-		{
-			"name": "BotScout",
-			"categories": ["IP", "+"],
-			"link": "https://botscout.com/search.html",
-			"open_source": false,
-			"accessibility": true,
-			"API": true,
-			"services": false,
-			"CVE": false,
-			"description": "A bot-signature lookup service that checks names, email addresses & IP addresses against a database of previously identified bot activity."
 		},
 		{
 			"name": "Codename Sonar",
