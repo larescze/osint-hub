@@ -377,6 +377,28 @@
 			"services": false,
 			"CVE": false,
 			"description": "A fast, reliable tool for looking up IP addresses and getting key details like location, ISP, and network ownership."
+		},
+		{
+			"name": "Domain Digger",
+			"categories": ["IP", "D", "H","ISP", "GEO"],
+			"link": "https://digger.tools/",
+			"open_source": true,
+			"accessibility": true,
+			"API": false,
+			"services": false,
+			"CVE": false,
+			"description": "A fast, browser-based OSINT tool for uncovering infrastructure linked to a domain."
+		},
+		{
+			"name": "Blacklist Alert",
+			"categories": ["D", "IP", "+"],
+			"link": "https://blacklistalert.org/",
+			"open_source": false,
+			"accessibility": true,
+			"API": false,
+			"services": false,
+			"CVE": false,
+			"description": "Webtool that checks whether an IP address or domain appears on public DNS-based blacklists (DNSBLs)."
 		}
 	]	
 }
