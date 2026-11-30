@@ -116,6 +116,17 @@
 			"accessibility": true,
 			"API": false,
 			"description": "Scholarly literature"
+		},
+		{
+			"name": "Blacklight",
+			"categories": ["T", "SC"],
+			"link": "https://themarkup.org/blacklight",
+			"open_source": true,
+			"accessibility": true,
+			"API": false,
+			"services": false,
+			"CVE": false,
+			"description": "A free website privacy-inspection tool that scans websites for tracking technologies."
 		}
 	]
 }
