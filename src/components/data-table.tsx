@@ -227,14 +227,27 @@ export default function DataTable<T extends object>(props: DataTableProps<T>) {
 											spec.linkHrefKey as string
 										]
 									: undefined
+							if (isNonFunctional(row)) {
+								return (
+									<div className="flex items-center gap-1 h-full">
+										<ExclamationCircleIcon className="size-[24px] p-1 bg-neutral-200 rounded-full inline-block mr-1 shrink-0 text-neutral-800 align-text-bottom" />
+										<Note
+											note="This source is no longer available"
+											as="div"
+											className="whitespace-nowrap "
+										>
+											<span className="font-medium whitespace-normal align-top">
+												{label}
+											</span>
+										</Note>
+									</div>
+								)
+							}
 							if (href) {
 								return (
 									<ExternalNavigationDialog
 										trigger={
 											<div className="flex items-center gap-1 h-full">
-												{isNonFunctional(row) && (
-													<ExclamationCircleIcon className="size-[24px] p-1 bg-neutral-200 rounded-full inline-block mr-1 shrink-0 text-neutral-800 align-text-bottom" />
-												)}
 												<Note
 													note={
 														isNonFunctional(row)

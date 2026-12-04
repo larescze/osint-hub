@@ -101,7 +101,6 @@
 		{
 			"name": "Tor2Web",
 			"categories": ["O"],
-			"link": "https://github.com/tor2web/Tor2web",
 			"open_source": true,
 			"accessibility": true,
 			"API": false,
