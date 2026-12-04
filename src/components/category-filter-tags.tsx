@@ -5,98 +5,165 @@ import type { CategoryMeta } from '../hooks/useSectionData'
 
 type CategoryFilterTagsProps = {
 	categoryMeta: Record<string, CategoryMeta>
-	selected: Set<string> // uppercase codes
+	selected: Set<string>
 	onChange: (next: Set<string>) => void
 }
 
-// Height of a single row of tags (size="sm" tag is 26px tall)
-const COLLAPSED_HEIGHT = 28
+const GAP = 8
+const TOGGLE_CLASS =
+	'inline-flex items-center gap-1 rounded-full border-black px-2 py-1 text-xs font-medium text-black cursor-pointer select-none transition-colors hover:border-slate-500 hover:bg-slate-100 hover:text-slate-800'
 
-export default function CategoryFilterTags(props: CategoryFilterTagsProps) {
-	const { categoryMeta, selected, onChange } = props
+export default function CategoryFilterTags({
+	categoryMeta,
+	selected,
+	onChange,
+}: CategoryFilterTagsProps) {
 	const [expanded, setExpanded] = useState(false)
-	const [overflowing, setOverflowing] = useState(false)
-	const listRef = useRef<HTMLFieldSetElement | null>(null)
+	const [layout, setLayout] = useState<{
+		containerWidth: number
+		tagWidths: number[]
+		toggleWidth: number
+		fullHeight: number
+		rowHeight: number
+	} | null>(null)
+
+	const containerRef = useRef<HTMLDivElement | null>(null)
+	const fieldsetRef = useRef<HTMLFieldSetElement | null>(null)
+	const toggleRef = useRef<HTMLButtonElement | null>(null)
 
 	const codes = Object.keys(categoryMeta)
+	const codesKey = codes.join(',')
 
-	// Measure the full content height so the toggle only shows when tags wrap
-	// biome-ignore lint/correctness/useExhaustiveDependencies: re-measure when tags change
 	useLayoutEffect(() => {
-		const el = listRef.current
-		if (!el) return
-		const measure = () => setOverflowing(el.scrollHeight > COLLAPSED_HEIGHT + 1)
+		const container = containerRef.current
+		const fieldset = fieldsetRef.current
+		if (!container || !fieldset) return
+
+		const measure = () => {
+			const tagEls = Array.from(
+				fieldset.querySelectorAll<HTMLElement>('[data-tag-btn]'),
+			)
+			const tagWidths = tagEls.map((el) => el.offsetWidth)
+			const toggleWidth = toggleRef.current?.offsetWidth ?? 0
+			const first = fieldset.firstElementChild as HTMLElement | null
+
+			setLayout({
+				containerWidth: container.clientWidth,
+				tagWidths,
+				toggleWidth,
+				fullHeight: fieldset.offsetHeight,
+				rowHeight: first?.offsetHeight ?? fieldset.offsetHeight,
+			})
+		}
+
 		measure()
 		const observer = new ResizeObserver(measure)
-		observer.observe(el)
+		observer.observe(container)
+		observer.observe(fieldset)
 		return () => observer.disconnect()
-	}, [codes.length, selected.size])
+	}, [codesKey])
 
 	const toggle = (code: string) => {
 		const next = new Set(selected)
-		if (next.has(code)) next.delete(code)
-		else next.add(code)
+		next.has(code) ? next.delete(code) : next.add(code)
 		onChange(next)
 	}
 
-	return (
-		// pt-[5px] vertically centers the 28px tag row against the 38px search input
-		<div className="flex min-w-0 flex-1 items-start gap-2 pt-[5px]">
-			<fieldset
-				ref={listRef}
-				id="category-filter-tags"
-				className="m-0 flex min-w-0 flex-1 flex-wrap items-center gap-2 overflow-hidden border-0 p-0"
-				style={{ maxHeight: expanded ? undefined : COLLAPSED_HEIGHT }}
-				aria-label="Filter by categories"
+	let visibleCount = codes.length
+	if (layout && layout.tagWidths.length === codes.length) {
+		const { containerWidth, tagWidths, toggleWidth } = layout
+		const totalWidth =
+			tagWidths.reduce((sum, w) => sum + w, 0) + GAP * Math.max(tagWidths.length - 1, 0)
+
+		if (totalWidth > containerWidth) {
+			let used = toggleWidth
+			let count = 0
+			for (const w of tagWidths) {
+				if (used + GAP + w > containerWidth) break
+				used += GAP + w
+				count++
+			}
+			visibleCount = count
+		}
+	}
+
+	const overflowing = visibleCount < codes.length
+	const collapsed = overflowing && !expanded
+	const toggleIndex = expanded ? codes.length : visibleCount
+
+	const items = codes.map((code, i) => {
+		const catInfo = categoryMeta[code]
+		const active = selected.has(code)
+		const hidden = collapsed && i >= visibleCount
+
+		return (
+			<button
+				key={code}
+				type="button"
+				data-tag-btn=""
+				className={`p-0 m-0 bg-transparent border-0 cursor-pointer text-left transition-opacity duration-300 motion-reduce:transition-none ${
+					hidden ? 'pointer-events-none opacity-0' : 'opacity-100'
+				}`}
+				aria-pressed={active}
+				aria-hidden={hidden || undefined}
+				tabIndex={hidden ? -1 : undefined}
+				onClick={() => toggle(code)}
 			>
-				{codes.map((code) => {
-					const catInfo = categoryMeta[code]
-					const active = selected.has(code)
-					return (
-						<button
-							key={code}
-							type="button"
-							className="p-0 m-0 bg-transparent border-0 cursor-pointer text-left"
-							aria-pressed={active}
-							onClick={() => toggle(code)}
-						>
-							<Tag
-								variant={active ? 'info' : 'secondary'}
-								size="sm"
-								categoryInfo={catInfo}
-								code={code}
-							>
-								{catInfo.name}
-							</Tag>
-						</button>
-					)
-				})}
-				{selected.size > 0 && (
-					<button
-						type="button"
-						className="text-xs text-blue-600 hover:underline"
-						onClick={() => onChange(new Set())}
-					>
-						Clear
-					</button>
-				)}
-			</fieldset>
-			{(overflowing || expanded) && (
-				<button
-					type="button"
-					className="flex size-[28px] shrink-0 items-center justify-center rounded-full text-gray-600 hover:bg-gray-200"
-					aria-expanded={expanded}
-					aria-controls="category-filter-tags"
-					aria-label={
-						expanded ? 'Show fewer categories' : 'Show all categories'
-					}
-					onClick={() => setExpanded((v) => !v)}
+				<Tag
+					variant={active ? 'info' : 'secondary'}
+					size="sm"
+					categoryInfo={catInfo}
+					code={code}
 				>
-					<ChevronDownIcon
-						className={`size-4 transition-transform ${expanded ? 'rotate-180' : ''}`}
-					/>
-				</button>
-			)}
+					{catInfo.name} ({code})
+				</Tag>
+			</button>
+		)
+	})
+
+	const toggleButton = (
+		<button
+			key="toggle"
+			ref={toggleRef}
+			type="button"
+			className={TOGGLE_CLASS}
+			aria-expanded={expanded}
+			onClick={() => setExpanded((v) => !v)}
+		>
+			<ChevronDownIcon
+				className={`size-3.5 transition-transform duration-300 ${
+					expanded ? 'rotate-180' : ''
+				}`}
+				aria-hidden="true"
+			/>
+			{expanded ? 'Show less' : 'Show all'}
+		</button>
+	)
+
+	if (overflowing) {
+		items.splice(toggleIndex, 0, toggleButton)
+	}
+
+	const height = layout
+		? collapsed
+			? layout.rowHeight
+			: layout.fullHeight
+		: undefined
+
+	return (
+		<div ref={containerRef} className="relative min-w-0">
+			<div
+				className="overflow-hidden transition-[height] duration-300 ease-in-out motion-reduce:transition-none"
+				style={{ height }}
+			>
+				<fieldset
+					ref={fieldsetRef}
+					className="m-0 flex min-w-0 flex-wrap items-center gap-2 border-0 p-0"
+					aria-label="Filter by categories"
+				>
+					{items}
+				</fieldset>
+			</div>
 		</div>
 	)
 }

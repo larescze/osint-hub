@@ -12,29 +12,18 @@ export default function FullTextSearch({
 	onQueryChange,
 }: FullTextSearchProps) {
 	return (
-		<div className="group/search relative">
+		<div className="relative w-full max-w-[50%] min-w-0 flex-1">
 			<MagnifyingGlassIcon
 				className="pointer-events-none absolute left-3 top-1/2 z-10 size-5 -translate-y-1/2 text-gray-500"
 				aria-hidden="true"
 			/>
 
-			{query.length === 0 && (
-				<div
-					className="pointer-events-none absolute inset-y-0 left-11 right-3 flex items-center overflow-hidden text-sm text-gray-500"
-					aria-hidden="true"
-				>
-					<div className="flex w-max whitespace-nowrap group-focus-within/search:animate-[marquee-left_10s_linear_infinite] group-hover/search:animate-[marquee-left_10s_linear_infinite]">
-						<span className="pr-8">{PLACEHOLDER_TEXT}</span>
-						<span className="pr-8">{PLACEHOLDER_TEXT}</span>
-					</div>
-				</div>
-			)}
-
 			<input
 				type="search"
 				value={query}
+				placeholder={PLACEHOLDER_TEXT}
 				onChange={(event) => onQueryChange(event.target.value)}
-				className="w-full rounded-md border border-gray-300 bg-white py-2 pl-10 pr-3 text-sm text-gray-900 outline-none focus:border-gray-500 focus:ring-1 focus:ring-gray-500"
+				className="w-full min-w-0 truncate rounded-md border border-gray-300 bg-white py-2 pl-10 pr-3 text-sm text-gray-900 outline-none focus:border-gray-500 focus:ring-1 focus:ring-gray-500"
 				aria-label="Full-text search this category"
 			/>
 		</div>

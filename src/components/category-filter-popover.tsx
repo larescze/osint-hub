@@ -81,7 +81,7 @@ export default function CategoryFilterPopover(
 										className="whitespace-normal"
 										categoryInfo={catInfo}
 									>
-										{code} 
+										{code}
 									</Tag>
 								</button>
 							)
