@@ -355,6 +355,18 @@
 			"API": false,
 			"maintained": true,
 			"description": "A gamer-tag and IP intelligence lookup tool linking Xbox and PlayStation usernames to IP addresses collected from public and peer-to-peer gaming sessions."
+		},
+		{
+			"name": "H1DR4 Public Incident Map",
+			"categories": ["O", "GEO"],
+			"link": "https://h1dr4.dev/map",
+			"open_source": false,
+			"accessibility": true,
+			"accessibility_note": "Public map and case files are free to browse without an account. Some private investigation features require an account or payment.",
+			"API": true,
+			"API_note": "Public case and street-crime JSON reads require no API key. Access requirements depend on the endpoint.",
+			"maintained": true,
+			"description": "Browse public incident records by location and inspect case files with source-linked timelines."
 		}
 	]
 }
