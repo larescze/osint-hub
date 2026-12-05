@@ -208,16 +208,6 @@
 			"description": "Threat intelligence platform"
 		},
 		{
-			"name": "Synapsint",
-			"categories": ["E", "O", "CN"],
-			"link": "https://www.synapsint.com/",
-			"open_source": false,
-			"accessibility": true,
-			"API": true,
-			"maintained": true,
-			"description": "Comprehensive OSINT platform"
-		},
-		{
 			"name": "Taranis AI",
 			"categories": ["AI"],
 			"link": "https://taranis.ai/",
