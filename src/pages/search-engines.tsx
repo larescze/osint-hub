@@ -109,6 +109,8 @@ export default function SearchEnginesPage() {
 		>
 			<DataTable<SearchEngineRecord>
 				data={filteredRecords}
+				selectedCategories={selectedCategoriesUpper}
+				onSelectedCategoriesChange={setSelectedCategoriesUpper}
 				columns={columns}
 				categoryMeta={categoryMeta}
 				stickyHeader

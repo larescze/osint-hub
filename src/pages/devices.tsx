@@ -141,6 +141,8 @@ export default function DevicesPage() {
 		>
 			<DataTable<DevicesRecord>
 				data={filteredRecords}
+				selectedCategories={selectedCategoriesUpper}
+				onSelectedCategoriesChange={setSelectedCategoriesUpper}
 				columns={columns}
 				categoryMeta={categoryMeta}
 				stickyHeader

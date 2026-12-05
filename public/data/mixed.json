@@ -55,7 +55,7 @@
 			"link": "https://github.com/sherlock-project/sherlock",
 			"open_source": true,
 			"accessibility": true,
-			"API": true,
+			"API": false,
 			"API_note": "Paid or restricted access",
 			"maintained": true,
 			"description": "Finds accounts by username"
@@ -293,6 +293,68 @@
 			"API_note": "Paid or restricted access",
 			"maintained": true,
 			"description": "Finds accounts linked to an email, username or domain"
+		},
+		{
+			"name": "SpiderFoot.tools",
+			"categories": ["PI", "E", "O", "CN", "FS", "+"],
+			"link": "https://spiderfoot.tools/",
+			"open_source": true,
+			"accessibility": true,
+			"API": true,
+			"maintained": true,
+			"description": "Browser-based interface that can investigate usernames, domains, and IP addresses."
+		},
+		{
+			"name": "IntelligenceX",
+			"categories": ["E", "O", "CN", "FS", "+"],
+			"link": "https://intelx.io/",
+			"open_source": false,
+			"accessibility": true,
+			"API": true,
+			"maintained": true,
+			"description": "An OSINT search engine that indexes breached data, leaks, and historical internet records to help uncover hidden links and exposed information."
+		},
+		{
+			"name": "SynapsInt",
+			"categories": ["E", "O", "CN", "FS", "+"],
+			"link": "https://synapsint.com/",
+			"open_source": false,
+			"accessibility": true,
+			"API": true,
+			"maintained": true,
+			"description": "A web-based search platform that aggregates publicly available data about people, organisations, domains, IP addresses, email addresses & other digital identifiers."
+		},
+		{
+			"name": "Codename Sonar",
+			"categories": ["O", "GEO", "FS", "+"],
+			"link": "https://codenamesonar.app/",
+			"open_source": false,
+			"accessibility": true,
+			"accessibility_note": "Paid or restricted access",
+			"API": true,
+			"maintained": true,
+			"description": "A browser-based defensive reconnaissance suite for blue-team operators and authorised penetration testers."
+		},
+		{
+			"name": "EnvTrace",
+			"categories": ["O", "GEO", "+"],
+			"link": "https://envtrace.net/",
+			"open_source": false,
+			"accessibility": true,
+			"API": false,
+			"maintained": true,
+			"description": "A browser-based toolkit for checking browser fingerprints, IP addresses, and network signals."
+		},
+		{
+			"name": "XResolver",
+			"categories": ["PI", "O", "GEO", "+"],
+			"link": "https://xresolver.com/",
+			"open_source": false,
+			"accessibility": true,
+			"accessibility_note": "Paid or restricted access",
+			"API": false,
+			"maintained": true,
+			"description": "A gamer-tag and IP intelligence lookup tool linking Xbox and PlayStation usernames to IP addresses collected from public and peer-to-peer gaming sessions."
 		},
 		{
 			"name": "H1DR4 Public Incident Map",
