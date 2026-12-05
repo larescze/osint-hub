@@ -196,7 +196,7 @@
 		},
 		{
 			"name": "ARIN",
-			"categories": ["IP", "ISP" , "+"],
+			"categories": ["IP", "ISP", "+"],
 			"link": "https://www.arin.net/",
 			"open_source": true,
 			"accessibility": true,
