@@ -358,7 +358,7 @@
 		},
 		{
 			"name": "H1DR4 Public Incident Map",
-			"categories": ["O"],
+			"categories": ["O", "GEO"],
 			"link": "https://h1dr4.dev/map",
 			"open_source": false,
 			"accessibility": true,
