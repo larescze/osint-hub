@@ -209,7 +209,7 @@
 			"open_source": true,
 			"accessibility": true,
 			"API": true,
-			"maintained": true,
+			"maintained": false,
 			"description": "Real-time feed of newly issued TLS certificates from CT logs"
 		},
 		{
@@ -438,6 +438,18 @@
 			"API": false,
 			"maintained": true,
 			"description": "A fast, browser-based OSINT tool for uncovering infrastructure linked to a domain."
+		},
+		{
+			"name": "GreyNoise",
+			"categories": ["IP", "O"],
+			"link": "https://www.greynoise.io/",
+			"open_source": false,
+			"accessibility": true,
+			"accessibility_note": "Paid or restricted access",
+			"API": true,
+			"API_note": "Paid or restricted access",
+			"maintained": true,
+			"description": "Classifies IPs scanning the internet as benign, malicious, suspicious or unknown"
 		}
 	]
 }

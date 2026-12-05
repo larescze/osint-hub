@@ -73,7 +73,8 @@ export default function CategoryFilterTags({
 	if (layout && layout.tagWidths.length === codes.length) {
 		const { containerWidth, tagWidths, toggleWidth } = layout
 		const totalWidth =
-			tagWidths.reduce((sum, w) => sum + w, 0) + GAP * Math.max(tagWidths.length - 1, 0)
+			tagWidths.reduce((sum, w) => sum + w, 0) +
+			GAP * Math.max(tagWidths.length - 1, 0)
 
 		if (totalWidth > containerWidth) {
 			let used = toggleWidth
