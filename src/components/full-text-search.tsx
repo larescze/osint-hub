@@ -12,7 +12,7 @@ export default function FullTextSearch({
 	onQueryChange,
 }: FullTextSearchProps) {
 	return (
-		<div className="relative w-full max-w-[50%] min-w-0 flex-1">
+		<div className="relative w-full max-w-[380px] min-w-0 flex-1">
 			<MagnifyingGlassIcon
 				className="pointer-events-none absolute left-3 top-1/2 z-10 size-5 -translate-y-1/2 text-gray-500"
 				aria-hidden="true"
