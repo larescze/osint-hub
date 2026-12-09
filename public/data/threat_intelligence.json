@@ -1,0 +1,406 @@
+{
+  "meta": {
+    "categories": {
+      "SHR": {
+        "name": "Storage, correlation and sharing",
+        "description": "Platforms that store threat intelligence from many sources, correlate it and share it between teams and organizations."
+      },
+      "COL": {
+        "name": "Collection and source monitoring",
+        "description": "Tools that automatically collect threat information from feeds, websites, darknet or chats and alert on new findings."
+      },
+      "MSL": {
+        "name": "Multi-source indicator lookup",
+        "description": "Tools that look up an indicator (IP, domain, URL, hash, file) in many sources at once and return context about the threat."
+      },
+      "MID": {
+        "name": "Malicious indicator databases",
+        "description": "Databases and feeds of known malicious IPs, domains, URLs and certificates, usable for lookups and blocklists."
+      },
+      "MAL": {
+        "name": "Malware analysis",
+        "description": "Malware samples, families, YARA classification and public sandbox analysis reports."
+      },
+      "ACT": {
+        "name": "Threat actors and TTPs",
+        "description": "Knowledge about threat groups, their campaigns and techniques, including libraries of CTI reports."
+      },
+      "RW": {
+        "name": "Ransomware and data leaks",
+        "description": "Monitoring of ransomware groups, leak sites, published victims and leaked data."
+      },
+      "VUL": {
+        "name": "Vulnerability intelligence",
+        "description": "Information on vulnerabilities that are actually exploited, with exploitation context."
+      }
+    }
+  },
+  "data": [
+    {
+      "name": "VirusTotal",
+      "categories": [
+        "MSL",
+        "MAL",
+        "MID"
+      ],
+      "link": "https://www.virustotal.com/",
+      "open_source": false,
+      "accessibility": true,
+      "accessibility_note": "Paid or restricted access",
+      "API": true,
+      "maintained": true,
+      "description": "Multi-engine scanning of files, URLs, domains and IPs"
+    },
+    {
+      "name": "MITRE ATT&CK",
+      "categories": [
+        "ACT"
+      ],
+      "link": "https://attack.mitre.org/",
+      "open_source": false,
+      "accessibility": true,
+      "API": true,
+      "maintained": true,
+      "description": "Knowledge base of threat actor TTPs"
+    },
+    {
+      "name": "MISP",
+      "categories": [
+        "SHR"
+      ],
+      "link": "https://www.misp-project.org/",
+      "open_source": true,
+      "accessibility": true,
+      "API": true,
+      "maintained": true,
+      "description": "Threat event and indicator sharing between platforms"
+    },
+    {
+      "name": "OpenCTI",
+      "categories": [
+        "SHR",
+        "ACT"
+      ],
+      "link": "https://github.com/OpenCTI-Platform/opencti",
+      "open_source": true,
+      "accessibility": true,
+      "accessibility_note": "Paid or restricted access",
+      "API": true,
+      "maintained": true,
+      "description": "Platform linking threat actors, malware and indicators"
+    },
+    {
+      "name": "AbuseIPDB",
+      "categories": [
+        "MID"
+      ],
+      "link": "https://www.abuseipdb.com/",
+      "open_source": false,
+      "accessibility": true,
+      "accessibility_note": "Paid or restricted access",
+      "API": true,
+      "maintained": true,
+      "description": "Community database of reported malicious IP addresses"
+    },
+    {
+      "name": "URLhaus",
+      "categories": [
+        "MID"
+      ],
+      "link": "https://urlhaus.abuse.ch/",
+      "open_source": false,
+      "accessibility": true,
+      "accessibility_note": "Paid or restricted access",
+      "API": true,
+      "maintained": true,
+      "description": "abuse.ch database of malware distribution URLs"
+    },
+    {
+      "name": "MalwareBazaar",
+      "categories": [
+        "MAL"
+      ],
+      "link": "https://bazaar.abuse.ch/",
+      "open_source": false,
+      "accessibility": true,
+      "accessibility_note": "Paid or restricted access",
+      "API": true,
+      "maintained": true,
+      "description": "abuse.ch repository of malware samples"
+    },
+    {
+      "name": "ANY.RUN",
+      "categories": [
+        "MAL"
+      ],
+      "link": "https://any.run/",
+      "open_source": false,
+      "accessibility": true,
+      "accessibility_note": "Paid or restricted access",
+      "API": true,
+      "maintained": true,
+      "description": "Interactive sandbox for live malware behavior analysis"
+    },
+    {
+      "name": "Hybrid Analysis",
+      "categories": [
+        "MAL"
+      ],
+      "link": "https://www.hybrid-analysis.com/",
+      "open_source": false,
+      "accessibility": true,
+      "accessibility_note": "Paid or restricted access",
+      "API": true,
+      "maintained": null,
+      "description": "Automated sandbox analysis of files and URLs"
+    },
+    {
+      "name": "ThreatFox",
+      "categories": [
+        "MID"
+      ],
+      "link": "https://threatfox.abuse.ch/",
+      "open_source": false,
+      "accessibility": true,
+      "accessibility_note": "Paid or restricted access",
+      "API": true,
+      "maintained": true,
+      "description": "abuse.ch platform for sharing malware IOCs"
+    },
+    {
+      "name": "IntelOwl",
+      "categories": [
+        "MSL"
+      ],
+      "link": "https://github.com/intelowlproject/IntelOwl",
+      "open_source": true,
+      "accessibility": true,
+      "API": true,
+      "maintained": true,
+      "description": "Self-hosted lookup of indicators in many services"
+    },
+    {
+      "name": "Malpedia",
+      "categories": [
+        "MAL",
+        "ACT"
+      ],
+      "link": "https://malpedia.caad.fkie.fraunhofer.de/",
+      "open_source": false,
+      "accessibility": true,
+      "accessibility_note": "Paid or restricted access",
+      "API": true,
+      "maintained": true,
+      "description": "Malware family reference with linked reports"
+    },
+    {
+      "name": "Ransomware.live",
+      "categories": [
+        "RW"
+      ],
+      "link": "https://www.ransomware.live/",
+      "open_source": null,
+      "accessibility": true,
+      "API": true,
+      "maintained": true,
+      "description": "Tracks ransomware groups, leak sites and victims"
+    },
+    {
+      "name": "YETI",
+      "categories": [
+        "SHR"
+      ],
+      "link": "https://yeti-platform.io/",
+      "open_source": true,
+      "accessibility": true,
+      "API": true,
+      "maintained": true,
+      "description": "Threat intelligence repository built for incident responders"
+    },
+    {
+      "name": "Cortex",
+      "categories": [
+        "MSL"
+      ],
+      "link": "https://github.com/TheHive-Project/Cortex",
+      "open_source": true,
+      "accessibility": true,
+      "API": true,
+      "maintained": true,
+      "description": "Indicator lookup engine for TheHive and MISP"
+    },
+    {
+      "name": "Pulsedive",
+      "categories": [
+        "MID",
+        "MSL"
+      ],
+      "link": "https://pulsedive.com/",
+      "open_source": false,
+      "accessibility": true,
+      "accessibility_note": "Paid or restricted access",
+      "API": true,
+      "maintained": true,
+      "description": "Indicator lookup across feeds with risk scores"
+    },
+    {
+      "name": "Watcher",
+      "categories": [
+        "COL",
+        "RW",
+        "VUL"
+      ],
+      "link": "https://github.com/thalesgroup-cert/Watcher",
+      "open_source": true,
+      "accessibility": true,
+      "API": true,
+      "maintained": true,
+      "description": "Organization-focused monitoring of emerging threats"
+    },
+    {
+      "name": "Harpoon",
+      "categories": [
+        "MSL"
+      ],
+      "link": "https://github.com/Te-k/harpoon",
+      "open_source": true,
+      "accessibility": true,
+      "API": false,
+      "maintained": true,
+      "description": "Command-line indicator lookup across many services"
+    },
+    {
+      "name": "Taranis AI",
+      "categories": [
+        "COL"
+      ],
+      "link": "https://taranis.ai/",
+      "open_source": true,
+      "accessibility": true,
+      "API": true,
+      "maintained": true,
+      "description": "AI-assisted collection of security news into reports"
+    },
+    {
+      "name": "IntelMQ",
+      "categories": [
+        "COL"
+      ],
+      "link": "https://github.com/certtools/intelmq",
+      "open_source": true,
+      "accessibility": true,
+      "API": true,
+      "maintained": true,
+      "description": "Automated processing of security feeds for CERTs"
+    },
+    {
+      "name": "AIL Framework",
+      "categories": [
+        "COL",
+        "RW"
+      ],
+      "link": "https://github.com/ail-project/ail-framework",
+      "open_source": true,
+      "accessibility": true,
+      "API": true,
+      "maintained": true,
+      "description": "Detects data leaks across web, Tor and chats"
+    },
+    {
+      "name": "YARAify",
+      "categories": [
+        "MAL"
+      ],
+      "link": "https://yaraify.abuse.ch/",
+      "open_source": false,
+      "accessibility": true,
+      "API": true,
+      "maintained": true,
+      "description": "abuse.ch classifies files into malware families"
+    },
+    {
+      "name": "Feodo Tracker",
+      "categories": [
+        "MID"
+      ],
+      "link": "https://feodotracker.abuse.ch/",
+      "open_source": false,
+      "accessibility": true,
+      "API": false,
+      "maintained": false,
+      "description": "abuse.ch tracks botnet C2 servers for firewall blocklists"
+    },
+    {
+      "name": "SSL Blacklist",
+      "categories": [
+        "MID"
+      ],
+      "link": "https://sslbl.abuse.ch/",
+      "open_source": false,
+      "accessibility": true,
+      "API": false,
+      "maintained": true,
+      "description": "abuse.ch blocklist of malicious SSL certificates"
+    },
+    {
+      "name": "Mihari",
+      "categories": [
+        "COL"
+      ],
+      "link": "https://github.com/ninoseki/mihari",
+      "open_source": true,
+      "accessibility": true,
+      "API": true,
+      "maintained": true,
+      "description": "Scheduled threat hunting queries with alerts on new findings"
+    },
+    {
+      "name": "ThreatIngestor",
+      "categories": [
+        "COL"
+      ],
+      "link": "https://github.com/pedramamini/ThreatIngestor",
+      "open_source": true,
+      "accessibility": true,
+      "API": false,
+      "maintained": true,
+      "description": "Automated IOC extraction from blogs and feeds"
+    },
+    {
+      "name": "RansomLook",
+      "categories": [
+        "RW"
+      ],
+      "link": "https://github.com/RansomLook/RansomLook",
+      "open_source": true,
+      "accessibility": true,
+      "API": true,
+      "maintained": true,
+      "description": "Monitors ransomware leak sites for published victims"
+    },
+    {
+      "name": "Vulnerability-Lookup",
+      "categories": [
+        "VUL"
+      ],
+      "link": "https://www.vulnerability-lookup.org/",
+      "open_source": true,
+      "accessibility": true,
+      "API": true,
+      "maintained": true,
+      "description": "Tracks which vulnerabilities are exploited"
+    },
+    {
+      "name": "ORKL",
+      "categories": [
+        "ACT"
+      ],
+      "link": "https://orkl.eu/",
+      "open_source": null,
+      "accessibility": true,
+      "API": true,
+      "maintained": true,
+      "description": "Library of public CTI reports"
+    }
+  ]
+}
