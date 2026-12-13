@@ -415,7 +415,7 @@
 			"open_source": false,
 			"accessibility": true,
 			"API": true,
-			"API_note": "Paid or restricted access",
+			"API_note": "SDK for Python and Golang available",
 			"maintained": true,
 			"description": "A free online service for exploring DNS records by CIDR, ASN or domain wildcards."
 		},
