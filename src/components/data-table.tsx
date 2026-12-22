@@ -56,8 +56,6 @@ export type DataTableProps<T extends object> = {
 	onSortingChange?: (sorting: SortingState) => void
 }
 
-const NO_CATEGORIES: Record<string, CategoryMeta> = {}
-
 // A source is treated as non-functional only when `functional` is explicitly false.
 // null/undefined/true are all considered functional.
 function isNonFunctional(record: unknown): boolean {
@@ -68,7 +66,7 @@ export default function DataTable<T extends object>(props: DataTableProps<T>) {
 	const {
 		data,
 		columns: specs,
-		categoryMeta = NO_CATEGORIES,
+		categoryMeta = {},
 		stickyHeader = true,
 		scrollContainerSelector = 'main',
 		initialSorting = [],
@@ -329,10 +327,13 @@ export default function DataTable<T extends object>(props: DataTableProps<T>) {
 	// active column sort. `filter` is stable, so ordering within each group
 	// (i.e. the user's chosen sort) is preserved.
 	const sortedRows = table.getRowModel().rows
-	const orderedRows = [
-		...sortedRows.filter((r) => !isNonFunctional(r.original)),
-		...sortedRows.filter((r) => isNonFunctional(r.original)),
-	]
+	const orderedRows = useMemo(
+		() => [
+			...sortedRows.filter((r) => !isNonFunctional(r.original)),
+			...sortedRows.filter((r) => isNonFunctional(r.original)),
+		],
+		[sortedRows],
+	)
 
 	return (
 		<div className="space-y-4">
@@ -418,7 +419,7 @@ export default function DataTable<T extends object>(props: DataTableProps<T>) {
 										let extraStyle: Record<string, unknown> | undefined =
 											undefined
 										if (spec?.type === 'text') {
-											const v = cell.getValue() as unknown
+											const v = cell.getValue()
 											const length =
 												typeof v === 'string'
 													? v.length

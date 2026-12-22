@@ -17,8 +17,6 @@ export type TableFilter = {
 	onChange: (next: Set<string>) => void
 }
 
-const NOTHING_SELECTED: Set<string> = new Set()
-
 function getSearchableText(value: unknown): string {
 	if (value == null) return ''
 	if (Array.isArray(value)) return value.map(getSearchableText).join(' ')
@@ -32,6 +30,15 @@ function getSearchableText(value: unknown): string {
 
 function normalizeSearchText(value: string): string {
 	return value.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase()
+}
+
+function getSearchTerms(query: string): string[] {
+	return normalizeSearchText(query).split(/\s+/).filter(Boolean)
+}
+
+function matchesSearch(row: object, terms: string[]): boolean {
+	const text = normalizeSearchText(getSearchableText(row))
+	return terms.every((term) => text.includes(term))
 }
 
 export function normalizeStatus(value: unknown): 'yes' | 'no' | 'na' {
@@ -64,6 +71,14 @@ function getFilterValues<T extends object>(
 	return spec.type === 'tags' ? items.map((tag) => tag.toUpperCase()) : items
 }
 
+function matchesFilter<T extends object>(
+	spec: DataColumnSpec<T>,
+	row: T,
+	selected: Set<string>,
+): boolean {
+	return getFilterValues(spec, row).some((value) => selected.has(value))
+}
+
 function getFilterOptions<T extends object>(
 	spec: DataColumnSpec<T>,
 	data: T[],
@@ -90,9 +105,8 @@ function getFilterOptions<T extends object>(
 		.map((value) => ({ value, label: value }))
 }
 
-// Full-text search and column filters of a table. Every tags, array and status
-// column gets a filter. A record has to match the search and all filters, and
-// within one filter any of the selected options.
+// Full-text search and column filters of a table. 
+// A record has to match the search and all filters.
 export function useTableFilters<T extends object>(
 	data: T[],
 	specs: DataColumnSpec<T>[],
@@ -101,7 +115,7 @@ export function useTableFilters<T extends object>(
 	const [searchQuery, setSearchQuery] = useState('')
 	const [selected, setSelected] = useState<Record<string, Set<string>>>({})
 
-	const filters = useMemo(
+	const filterDefinitions = useMemo(
 		() =>
 			specs.flatMap((spec): Omit<TableFilter, 'selected'>[] => {
 				if (spec.type === 'text' || spec.type === 'link') return []
@@ -119,35 +133,38 @@ export function useTableFilters<T extends object>(
 		[specs, data, categoryMeta],
 	)
 
+	const filters = filterDefinitions.map((filter) => ({
+		...filter,
+		selected: selected[filter.id] ?? new Set<string>(),
+	}))
+
 	const filteredData = useMemo(() => {
-		const terms = normalizeSearchText(searchQuery)
-			.trim()
-			.split(/\s+/)
-			.filter(Boolean)
+		const terms = getSearchTerms(searchQuery)
 		const activeSpecs = specs.filter((spec) => selected[spec.id]?.size)
 		if (terms.length === 0 && activeSpecs.length === 0) return data
 
-		return data.filter((record) => {
-			const matchesFilters = activeSpecs.every((spec) =>
-				getFilterValues(spec, record).some((value) =>
-					selected[spec.id].has(value),
-				),
-			)
-			if (!matchesFilters) return false
-			const searchableText = normalizeSearchText(getSearchableText(record))
-			return terms.every((term) => searchableText.includes(term))
-		})
+		return data.filter(
+			(row) =>
+				activeSpecs.every((spec) =>
+					matchesFilter(spec, row, selected[spec.id]),
+				) && matchesSearch(row, terms),
+		)
 	}, [data, specs, searchQuery, selected])
+
+	const hasActiveFilters =
+		searchQuery !== '' || Object.values(selected).some((s) => s.size > 0)
+
+	const clearFilters = () => {
+		setSelected({})
+		setSearchQuery('')
+	}
 
 	return {
 		searchQuery,
 		setSearchQuery,
-		filters: filters.map((filter) => ({
-			...filter,
-			selected: selected[filter.id] ?? NOTHING_SELECTED,
-		})),
-		hasActiveFilters: Object.values(selected).some((s) => s.size > 0),
-		clearFilters: () => setSelected({}),
+		filters,
+		hasActiveFilters,
+		clearFilters,
 		filteredData,
 	}
 }

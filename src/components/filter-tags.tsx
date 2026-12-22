@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ChevronDownIcon } from '@heroicons/react/24/outline'
-import Tag from './tag'
+import FilterTag from './filter-tag'
+import ToggleButton from './toggle-button'
 import type { TableFilter } from '../hooks/useTableFilters'
 
 type FilterTagsProps = Pick<
@@ -8,9 +8,15 @@ type FilterTagsProps = Pick<
 	'label' | 'options' | 'selected' | 'onChange'
 >
 
+type LayoutProps = {
+	containerWidth: number
+	tagWidths: number[]
+	toggleWidth: number
+	fullHeight: number
+	rowHeight: number
+}
+
 const GAP = 8
-const TOGGLE_CLASS =
-	'inline-flex items-center gap-1 rounded-full border-black px-2 py-1 text-xs font-medium text-black cursor-pointer select-none transition-colors hover:border-slate-500 hover:bg-slate-100 hover:text-slate-800'
 
 export default function FilterTags({
 	label,
@@ -19,17 +25,11 @@ export default function FilterTags({
 	onChange,
 }: FilterTagsProps) {
 	const [expanded, setExpanded] = useState(false)
-	const [layout, setLayout] = useState<{
-		containerWidth: number
-		tagWidths: number[]
-		toggleWidth: number
-		fullHeight: number
-		rowHeight: number
-	} | null>(null)
+	const [layout, setLayout] = useState<LayoutProps | null>(null)
 
-	const containerRef = useRef<HTMLDivElement | null>(null)
-	const fieldsetRef = useRef<HTMLFieldSetElement | null>(null)
-	const toggleRef = useRef<HTMLButtonElement | null>(null)
+	const containerRef = useRef<HTMLDivElement>(null)
+	const fieldsetRef = useRef<HTMLFieldSetElement>(null)
+	const toggleRef = useRef<HTMLButtonElement>(null)
 
 	const optionsKey = options.map((option) => option.value).join(',')
 
@@ -92,56 +92,27 @@ export default function FilterTags({
 	const collapsed = overflowing && !expanded
 	const toggleIndex = expanded ? options.length : visibleCount
 
-	const items = options.map(({ value, label, categoryInfo }, i) => {
-		const active = selected.has(value)
-		const hidden = collapsed && i >= visibleCount
-
-		return (
-			<button
-				key={value}
-				type="button"
-				data-tag-btn=""
-				className={`p-0 m-0 bg-transparent border-0 cursor-pointer text-left transition-opacity duration-300 motion-reduce:transition-none ${
-					hidden ? 'pointer-events-none opacity-0' : 'opacity-100'
-				}`}
-				aria-pressed={active}
-				aria-hidden={hidden || undefined}
-				tabIndex={hidden ? -1 : undefined}
-				onClick={() => toggle(value)}
-			>
-				<Tag
-					variant={active ? 'info' : 'secondary'}
-					size="sm"
-					categoryInfo={categoryInfo}
-					code={value}
-				>
-					{label}
-				</Tag>
-			</button>
-		)
-	})
-
-	const toggleButton = (
-		<button
-			key="toggle"
-			ref={toggleRef}
-			type="button"
-			className={TOGGLE_CLASS}
-			aria-expanded={expanded}
-			onClick={() => setExpanded((v) => !v)}
-		>
-			<ChevronDownIcon
-				className={`size-3.5 transition-transform duration-300 ${
-					expanded ? 'rotate-180' : ''
-				}`}
-				aria-hidden="true"
-			/>
-			{expanded ? 'Show less' : 'Show all'}
-		</button>
-	)
+	const items = options.map((option, i) => (
+		<FilterTag
+			key={option.value}
+			option={option}
+			active={selected.has(option.value)}
+			hidden={collapsed && i >= visibleCount}
+			onClick={() => toggle(option.value)}
+		/>
+	))
 
 	if (overflowing) {
-		items.splice(toggleIndex, 0, toggleButton)
+		items.splice(
+			toggleIndex,
+			0,
+			<ToggleButton
+				key="toggle"
+				ref={toggleRef}
+				expanded={expanded}
+				onClick={() => setExpanded((v) => !v)}
+			/>,
+		)
 	}
 
 	const height = layout

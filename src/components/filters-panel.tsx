@@ -11,13 +11,12 @@ type FiltersPanelProps = {
 }
 
 export default function FiltersPanel({
-		searchQuery,
-		onSearchQueryChange,
-		filters,
-		hasActiveFilters,
-		onClearFilters,
-	}: FiltersPanelProps) {
-
+	searchQuery,
+	onSearchQueryChange,
+	filters,
+	hasActiveFilters,
+	onClearFilters,
+}: FiltersPanelProps) {
 	const categoryFilters = filters.filter((f) => f.type === 'tags')
 
 	return (

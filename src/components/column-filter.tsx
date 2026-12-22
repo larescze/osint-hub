@@ -4,7 +4,6 @@ import { FunnelIcon as FunnelSolidIcon } from '@heroicons/react/24/solid'
 import Tag from './tag'
 import type { TableFilter } from '../hooks/useTableFilters'
 
-// Filter icon in the table header. Shares its state with the filters panel.
 export default function ColumnFilter({
 	label,
 	type,
