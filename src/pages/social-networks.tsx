@@ -1,7 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import DataTable, { type DataColumnSpec } from '../components/data-table'
 import PageLayout from '../components/page-layout'
-import CategoryFilterPopover from '../components/category-filter-popover'
 import { useSectionData } from '../hooks/useSectionData'
 import type z from 'zod'
 import type { SocialNetworksRecordSchema } from '../../types/schema'
@@ -14,19 +13,6 @@ export default function SocialNetworksPage() {
 
 	const records: SocialNetworksRecord[] = data?.data || []
 	const categoryMeta = data?.meta?.categories || {}
-
-	const [selectedCategoriesUpper, setSelectedCategoriesUpper] = useState<
-		Set<string>
-	>(new Set())
-
-	const filteredRecords = useMemo(() => {
-		if (selectedCategoriesUpper.size === 0) return records
-		return records.filter((r) =>
-			r.categories?.some((c) =>
-				selectedCategoriesUpper.has(String(c).toUpperCase()),
-			),
-		)
-	}, [records, selectedCategoriesUpper])
 
 	const columns = useMemo<DataColumnSpec<SocialNetworksRecord>[]>(() => {
 		return [
@@ -41,16 +27,7 @@ export default function SocialNetworksPage() {
 				id: 'categories',
 				type: 'tags',
 				accessorKey: 'categories',
-				sortable: false,
-				headerClassName: 'px-0 h-auto',
-				header: (
-					<CategoryFilterPopover
-						label="Categories"
-						categoryMeta={categoryMeta}
-						selected={selectedCategoriesUpper}
-						onChange={setSelectedCategoriesUpper}
-					/>
-				),
+				headerLabel: 'Categories',
 			},
 			{
 				id: 'social_networks',
@@ -63,7 +40,6 @@ export default function SocialNetworksPage() {
 				type: 'status',
 				accessorKey: 'open_source',
 				headerLabel: 'Open Source',
-				statusOrder: { yes: 0, no: 1, na: 2 },
 			},
 			{
 				id: 'accessibility',
@@ -94,7 +70,7 @@ export default function SocialNetworksPage() {
 				sortable: false,
 			},
 		]
-	}, [categoryMeta, selectedCategoriesUpper])
+	}, [])
 
 	if (loading) {
 		return (
@@ -137,9 +113,7 @@ export default function SocialNetworksPage() {
 			subtitle="Tools cataloged per social network platform"
 		>
 			<DataTable<SocialNetworksRecord>
-				data={filteredRecords}
-				selectedCategories={selectedCategoriesUpper}
-				onSelectedCategoriesChange={setSelectedCategoriesUpper}
+				data={records}
 				columns={columns}
 				categoryMeta={categoryMeta}
 				stickyHeader

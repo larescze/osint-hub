@@ -1,7 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import DataTable, { type DataColumnSpec } from '../components/data-table'
 import PageLayout from '../components/page-layout'
-import CategoryFilterPopover from '../components/category-filter-popover'
 import { useSectionData } from '../hooks/useSectionData'
 import type z from 'zod'
 import type { DomainsIpsRecordSchema } from '../../types/schema'
@@ -14,19 +13,6 @@ export default function DomainsIpsPage() {
 
 	const records: DomainsIpsRecord[] = data?.data || []
 	const categoryMeta = data?.meta?.categories || {}
-
-	const [selectedCategoriesUpper, setSelectedCategoriesUpper] = useState<
-		Set<string>
-	>(new Set())
-
-	const filteredRecords = useMemo(() => {
-		if (selectedCategoriesUpper.size === 0) return records
-		return records.filter((r) =>
-			r.categories?.some((c) =>
-				selectedCategoriesUpper.has(String(c).toUpperCase()),
-			),
-		)
-	}, [records, selectedCategoriesUpper])
 
 	const columns = useMemo<DataColumnSpec<DomainsIpsRecord>[]>(() => {
 		return [
@@ -41,16 +27,7 @@ export default function DomainsIpsPage() {
 				id: 'categories',
 				type: 'tags',
 				accessorKey: 'categories',
-				sortable: false,
-				headerClassName: 'px-0 h-auto',
-				header: (
-					<CategoryFilterPopover
-						label="Categories"
-						categoryMeta={categoryMeta}
-						selected={selectedCategoriesUpper}
-						onChange={setSelectedCategoriesUpper}
-					/>
-				),
+				headerLabel: 'Categories',
 			},
 			{
 				id: 'open_source',
@@ -87,7 +64,7 @@ export default function DomainsIpsPage() {
 				sortable: false,
 			},
 		]
-	}, [categoryMeta, selectedCategoriesUpper])
+	}, [])
 
 	if (loading) {
 		return (
@@ -128,9 +105,7 @@ export default function DomainsIpsPage() {
 			subtitle="Resources and tools for domains, certificates and IP addresses"
 		>
 			<DataTable<DomainsIpsRecord>
-				data={filteredRecords}
-				selectedCategories={selectedCategoriesUpper}
-				onSelectedCategoriesChange={setSelectedCategoriesUpper}
+				data={records}
 				columns={columns}
 				categoryMeta={categoryMeta}
 				stickyHeader

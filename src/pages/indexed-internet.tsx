@@ -1,6 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { useSectionData } from '../hooks/useSectionData'
-import CategoryFilterPopover from '../components/category-filter-popover'
 import DataTable, { type DataColumnSpec } from '../components/data-table'
 import PageLayout from '../components/page-layout'
 import type z from 'zod'
@@ -15,20 +14,6 @@ export default function IndexedInternet() {
 	const records = data?.data || []
 	const categoryMeta = data?.meta?.categories || {}
 
-	// Categories filtering state (store uppercase codes for the popover)
-	const [selectedCategoriesUpper, setSelectedCategoriesUpper] = useState<
-		Set<string>
-	>(new Set())
-
-	const filteredRecords = useMemo(() => {
-		if (selectedCategoriesUpper.size === 0) return records
-		return records.filter((r) =>
-			r.categories?.some((catLower) =>
-				selectedCategoriesUpper.has(catLower.toUpperCase()),
-			),
-		)
-	}, [records, selectedCategoriesUpper])
-
 	const columns = useMemo<DataColumnSpec<IndexedInternetRecord>[]>(() => {
 		return [
 			{
@@ -42,23 +27,13 @@ export default function IndexedInternet() {
 				id: 'categories',
 				type: 'tags',
 				accessorKey: 'categories',
-				sortable: false,
-				headerClassName: 'px-0 h-auto',
-				header: (
-					<CategoryFilterPopover
-						label="Categories"
-						categoryMeta={categoryMeta}
-						selected={selectedCategoriesUpper}
-						onChange={setSelectedCategoriesUpper}
-					/>
-				),
+				headerLabel: 'Categories',
 			},
 			{
 				id: 'open_source',
 				type: 'status',
 				accessorKey: 'open_source',
 				headerLabel: 'Open Source',
-				statusOrder: { yes: 0, no: 1, na: 2 },
 			},
 			{
 				id: 'accessibility',
@@ -82,7 +57,7 @@ export default function IndexedInternet() {
 				sortable: false,
 			},
 		]
-	}, [categoryMeta, selectedCategoriesUpper])
+	}, [])
 
 	if (loading) {
 		return (
@@ -116,9 +91,7 @@ export default function IndexedInternet() {
 			subtitle="Curated collection of OSINT sources for web research"
 		>
 			<DataTable<IndexedInternetRecord>
-				data={filteredRecords}
-				selectedCategories={selectedCategoriesUpper}
-				onSelectedCategoriesChange={setSelectedCategoriesUpper}
+				data={records}
 				columns={columns}
 				categoryMeta={categoryMeta}
 				stickyHeader

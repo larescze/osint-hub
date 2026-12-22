@@ -1,25 +1,24 @@
-import type { CategoryMeta } from '../hooks/useSectionData'
-import CategoryFilterTags from './category-filter-tags'
+import type { TableFilter } from '../hooks/useTableFilters'
+import FilterTags from './filter-tags'
 import FullTextSearch from './full-text-search'
 
 type FiltersPanelProps = {
 	searchQuery: string
 	onSearchQueryChange: (query: string) => void
-	categoryMeta?: Record<string, CategoryMeta>
-	selectedCategories?: Set<string>
-	onSelectedCategoriesChange?: (next: Set<string>) => void
+	filters: TableFilter[]
+	hasActiveFilters: boolean
+	onClearFilters: () => void
 }
 
-export default function FiltersPanel(props: FiltersPanelProps) {
-	const {
+export default function FiltersPanel({
 		searchQuery,
 		onSearchQueryChange,
-		categoryMeta,
-		selectedCategories,
-		onSelectedCategoriesChange,
-	} = props
-	const showCategories =
-		!!categoryMeta && !!selectedCategories && !!onSelectedCategoriesChange
+		filters,
+		hasActiveFilters,
+		onClearFilters,
+	}: FiltersPanelProps) {
+
+	const categoryFilters = filters.filter((f) => f.type === 'tags')
 
 	return (
 		<section
@@ -34,13 +33,13 @@ export default function FiltersPanel(props: FiltersPanelProps) {
 				>
 					Filters
 				</h2>
-				{showCategories && selectedCategories.size > 0 && (
+				{hasActiveFilters && (
 					<button
 						type="button"
 						className="text-xs text-blue-600 hover:underline"
-						onClick={() => onSelectedCategoriesChange(new Set())}
+						onClick={onClearFilters}
 					>
-						Clear categories
+						Clear filters
 					</button>
 				)}
 				<FullTextSearch
@@ -49,13 +48,14 @@ export default function FiltersPanel(props: FiltersPanelProps) {
 				/>
 			</div>
 			<div className="flex flex-col gap-3">
-				{showCategories && (
-					<CategoryFilterTags
-						categoryMeta={categoryMeta}
-						selected={selectedCategories}
-						onChange={onSelectedCategoriesChange}
-					/>
-				)}
+				{categoryFilters.map((filter) => (
+					<div key={filter.id} className="flex gap-x-4 gap-y-1 max-md:flex-col">
+						<span className="text-xs font-medium text-gray-600 w-28 shrink-0 md:pt-1.5">
+							{filter.label}
+						</span>
+						<FilterTags {...filter} />
+					</div>
+				))}
 			</div>
 		</section>
 	)

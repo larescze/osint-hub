@@ -1,23 +1,23 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { ChevronDownIcon } from '@heroicons/react/24/outline'
 import Tag from './tag'
-import type { CategoryMeta } from '../hooks/useSectionData'
+import type { TableFilter } from '../hooks/useTableFilters'
 
-type CategoryFilterTagsProps = {
-	categoryMeta: Record<string, CategoryMeta>
-	selected: Set<string>
-	onChange: (next: Set<string>) => void
-}
+type FilterTagsProps = Pick<
+	TableFilter,
+	'label' | 'options' | 'selected' | 'onChange'
+>
 
 const GAP = 8
 const TOGGLE_CLASS =
 	'inline-flex items-center gap-1 rounded-full border-black px-2 py-1 text-xs font-medium text-black cursor-pointer select-none transition-colors hover:border-slate-500 hover:bg-slate-100 hover:text-slate-800'
 
-export default function CategoryFilterTags({
-	categoryMeta,
+export default function FilterTags({
+	label,
+	options,
 	selected,
 	onChange,
-}: CategoryFilterTagsProps) {
+}: FilterTagsProps) {
 	const [expanded, setExpanded] = useState(false)
 	const [layout, setLayout] = useState<{
 		containerWidth: number
@@ -31,9 +31,9 @@ export default function CategoryFilterTags({
 	const fieldsetRef = useRef<HTMLFieldSetElement | null>(null)
 	const toggleRef = useRef<HTMLButtonElement | null>(null)
 
-	const codes = Object.keys(categoryMeta)
-	const codesKey = codes.join(',')
+	const optionsKey = options.map((option) => option.value).join(',')
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: measure again when the options change
 	useLayoutEffect(() => {
 		const container = containerRef.current
 		const fieldset = fieldsetRef.current
@@ -61,19 +61,20 @@ export default function CategoryFilterTags({
 		observer.observe(container)
 		observer.observe(fieldset)
 		return () => observer.disconnect()
-	}, [codesKey])
+	}, [optionsKey])
 
-	const toggle = (code: string) => {
+	const toggle = (value: string) => {
 		const next = new Set(selected)
-		next.has(code) ? next.delete(code) : next.add(code)
+		next.has(value) ? next.delete(value) : next.add(value)
 		onChange(next)
 	}
 
-	let visibleCount = codes.length
-	if (layout && layout.tagWidths.length === codes.length) {
+	let visibleCount = options.length
+	if (layout && layout.tagWidths.length === options.length) {
 		const { containerWidth, tagWidths, toggleWidth } = layout
 		const totalWidth =
-			tagWidths.reduce((sum, w) => sum + w, 0) + GAP * Math.max(tagWidths.length - 1, 0)
+			tagWidths.reduce((sum, w) => sum + w, 0) +
+			GAP * Math.max(tagWidths.length - 1, 0)
 
 		if (totalWidth > containerWidth) {
 			let used = toggleWidth
@@ -87,18 +88,17 @@ export default function CategoryFilterTags({
 		}
 	}
 
-	const overflowing = visibleCount < codes.length
+	const overflowing = visibleCount < options.length
 	const collapsed = overflowing && !expanded
-	const toggleIndex = expanded ? codes.length : visibleCount
+	const toggleIndex = expanded ? options.length : visibleCount
 
-	const items = codes.map((code, i) => {
-		const catInfo = categoryMeta[code]
-		const active = selected.has(code)
+	const items = options.map(({ value, label, categoryInfo }, i) => {
+		const active = selected.has(value)
 		const hidden = collapsed && i >= visibleCount
 
 		return (
 			<button
-				key={code}
+				key={value}
 				type="button"
 				data-tag-btn=""
 				className={`p-0 m-0 bg-transparent border-0 cursor-pointer text-left transition-opacity duration-300 motion-reduce:transition-none ${
@@ -107,15 +107,15 @@ export default function CategoryFilterTags({
 				aria-pressed={active}
 				aria-hidden={hidden || undefined}
 				tabIndex={hidden ? -1 : undefined}
-				onClick={() => toggle(code)}
+				onClick={() => toggle(value)}
 			>
 				<Tag
 					variant={active ? 'info' : 'secondary'}
 					size="sm"
-					categoryInfo={catInfo}
-					code={code}
+					categoryInfo={categoryInfo}
+					code={value}
 				>
-					{catInfo.name} ({code})
+					{label}
 				</Tag>
 			</button>
 		)
@@ -151,7 +151,7 @@ export default function CategoryFilterTags({
 		: undefined
 
 	return (
-		<div ref={containerRef} className="relative min-w-0">
+		<div ref={containerRef} className="relative min-w-0 flex-1">
 			<div
 				className="overflow-hidden transition-[height] duration-300 ease-in-out motion-reduce:transition-none"
 				style={{ height }}
@@ -159,7 +159,7 @@ export default function CategoryFilterTags({
 				<fieldset
 					ref={fieldsetRef}
 					className="m-0 flex min-w-0 flex-wrap items-center gap-2 border-0 p-0"
-					aria-label="Filter by categories"
+					aria-label={`Filter by ${label}`}
 				>
 					{items}
 				</fieldset>
