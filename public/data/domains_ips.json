@@ -415,7 +415,6 @@
 			"open_source": false,
 			"accessibility": true,
 			"API": true,
-			"API_note": "Paid or restricted access",
 			"maintained": true,
 			"description": "A free online service for exploring DNS records by CIDR, ASN or domain wildcards."
 		},
