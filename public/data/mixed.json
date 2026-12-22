@@ -50,6 +50,18 @@
 	},
 	"data": [
 		{
+			"name": "UserSearch",
+			"categories": ["PI", "FS"],
+			"link": "https://usersearch.com/",
+			"open_source": false,
+			"accessibility": true,
+			"accessibility_note": "Some username searches are available without an account. Full platform access requires an account; premium data is paid.",
+			"API": true,
+			"API_note": "Paid OneQuery API access.",
+			"maintained": true,
+			"description": "Username, email and phone research with premium OSINT data from multiple providers in one platform, plus case management and reporting."
+		},
+		{
 			"name": "Sherlock",
 			"categories": ["PI"],
 			"link": "https://github.com/sherlock-project/sherlock",
