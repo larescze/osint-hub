@@ -35,7 +35,7 @@
 	"data": [
 		{
 			"name": "Site Explorer",
-			"categories": ["S", "SC", "TA", "BC"],
+			"categories": ["S", "TA", "BC"],
 			"link": "https://ahrefs.com/site-explorer",
 			"open_source": false,
 			"accessibility": true,
@@ -116,6 +116,15 @@
 			"accessibility": true,
 			"API": false,
 			"description": "Scholarly literature"
+		},
+		{
+			"name": "Blacklight",
+			"categories": ["T", "SC"],
+			"link": "https://themarkup.org/blacklight",
+			"open_source": true,
+			"accessibility": true,
+			"API": false,
+			"description": "A free website privacy-inspection tool that scans websites for tracking technologies."
 		}
 	]
 }

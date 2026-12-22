@@ -35,23 +35,43 @@ Contributions are welcome! The dataset is validated with a strict schema so the 
 
 ### Where to edit
 - Files: `public/data/[section].json`
-- Schema references: `types/schema.ts` (Zod) and `types/data.schema.json` (JSON Schema)
+- Schema references: `types/schema.ts` (Zod, used by `yarn validate`) and `types/JSON/[section].schema.json` (JSON Schema, editor hints)
+
+### Field definitions
+Attributes follow the methodology of the [paper](#how-to-cite) (Section 3). Use `null` when a value cannot be reliably verified; the website shows it as N/A.
+
+| Field | Meaning |
+|---|---|
+| `name` | Tool or service name. |
+| `categories` | Functionalities and techniques, as codes defined in the section's `meta.categories`. |
+| `link` | Website or repository of the tool. |
+| `link_onion` | Darknet only: the tool's v3 `.onion` address. |
+| `open_source` | `true` if distributed under an open license. |
+| `accessibility` | `true` for free access, `false` for paid only. For limited free access (e.g., a free tier), use `true` and explain in `accessibility_note`. |
+| `API` | `true` if an API is available. Describe restrictions (paid, rate-limited) in `API_note`. |
+| `maintained` | Commercial tools: officially supported. Open-source tools: latest commit within the last year. Optional `maintained_note` explains the status. |
+| `functional` | Optional. Set to `false` only when the tool no longer works; such records are listed at the end of the table. |
+| `description` | Short description of what the tool does. |
+| `services`, `CVE` | Network devices only: whether the tool lists services running on devices and known vulnerabilities (CVEs). |
+| `social_networks` | Social networks only: supported platforms; use `"Multiple platforms"` for tools covering many networks. |
 
 ### How to propose changes
 1. Fork and create a feature branch.
 2. Update `public/data/[section].json`:
-   - Add or edit entries under the correct top-level section: `indexed_internet`, `archived_web`, `devices`, `dark_web`, `social_networks`, `search_engines`, or `mixed`.
-   - Ensure each new record includes all required fields for that section (e.g., `tool`, `categories`, `API`, plus section specifics like `maintained`, `services`, or `social_network`).
+   - Add or edit records in the file's `data` array. Sections: `indexed_internet`, `archived_web`, `network_devices`, `darknet`, `social_networks`, `search_engines`, `domains_ips`, and `mixed`.
+   - Ensure each new record includes all required fields for that section (e.g., `name`, `categories`, `API`, plus section specifics like `maintained`, `services`, or `social_networks`).
+   - Records may only contain fields defined in the schema; unknown fields (including typos) fail validation. To add a new field, define it in both `types/schema.ts` and `types/JSON/[section].schema.json`.
    - Categories used in records must exist in that section’s `meta.categories`. Add new categories there if needed with at least a `name`.
-3. Validate locally:
+3. Format and validate locally:
    ```bash
+   yarn format
    yarn validate
    ```
-   - The validator checks schema compliance, reports totals, flags undefined/unused categories, and warns about potential duplicate tool names.
+   - The validator checks schema compliance, reports totals, flags undefined categories, and warns about potential duplicate tool names.
 4. Commit and open a Pull Request describing your changes.
 
 ### Tips
-- Keep `tool` names consistent (case/spacing) to avoid duplicate warnings.
+- Keep `name` values consistent (case/spacing) to avoid duplicate warnings.
 - Prefer adding short, clear `description` and `*_note` fields when applicable.
 
 ## Useful scripts
