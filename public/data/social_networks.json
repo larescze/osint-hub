@@ -1083,6 +1083,19 @@
 			"API_note": "100 free credits on signup, no card, then pay as you go",
 			"maintained": true,
 			"description": "A pay as you go API for public posts, profiles, comments and transcripts from TikTok, Instagram, YouTube, X, Reddit and LinkedIn."
+		},
+		{
+			"name": "ScrapingRabbit",
+			"categories": ["PI", "PMC", "AUD"],
+			"link": "https://scrapingrabbit.com/apis",
+			"social_networks": ["Multiple platforms"],
+			"open_source": false,
+			"accessibility": true,
+			"accessibility_note": "1,000 free credits on signup, no card, then paid plans or credit packs",
+			"API": true,
+			"API_note": "1,000 free credits on signup, no card, then paid plans or credit packs",
+			"maintained": true,
+			"description": "An API for public profiles and posts from TikTok, YouTube, X, Threads, Bluesky, Pinterest, Telegram and other networks, plus TikTok and YouTube comments and transcripts. Free viewer pages for single lookups."
 		}
 	]
 }
