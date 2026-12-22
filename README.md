@@ -1,6 +1,6 @@
 ## OSINT Hub
 
-OSINT Hub is an open website and dataset, which presents a comparative analysis of OSINT tools and services for data collection and analysis. The resources are organized into 8 categories, with options to filter individual tools by their functionality. Since this field is constantly evolving, we welcome your contributions to help us keep the OSINT Hub up to date.
+OSINT Hub is an open website and dataset, which presents a comparative analysis of OSINT tools and services for data collection and analysis. The resources are organized into 9 categories, with options to filter individual tools by their functionality. Since this field is constantly evolving, we welcome your contributions to help us keep the OSINT Hub up to date.
 
 Data now lives in per-section files under `public/data/*.json` (e.g., `indexed_internet.json`, `devices.json`, etc.).
 
@@ -58,7 +58,7 @@ Attributes follow the methodology of the [paper](#how-to-cite) (Section 3). Use 
 ### How to propose changes
 1. Fork and create a feature branch.
 2. Update `public/data/[section].json`:
-   - Add or edit records in the file's `data` array. Sections: `indexed_internet`, `archived_web`, `network_devices`, `darknet`, `social_networks`, `search_engines`, `domains_ips`, and `mixed`.
+   - Add or edit records in the file's `data` array. Sections: `indexed_internet`, `archived_web`, `network_devices`, `darknet`, `social_networks`, `search_engines`, `domains_ips`, `threat_intelligence`, and `mixed`.
    - Ensure each new record includes all required fields for that section (e.g., `name`, `categories`, `API`, plus section specifics like `maintained`, `services`, or `social_networks`).
    - Records may only contain fields defined in the schema; unknown fields (including typos) fail validation. To add a new field, define it in both `types/schema.ts` and `types/JSON/[section].schema.json`.
    - Categories used in records must exist in that section’s `meta.categories`. Add new categories there if needed with at least a `name`.

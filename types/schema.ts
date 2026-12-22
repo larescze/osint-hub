@@ -85,6 +85,7 @@ export const DarknetRecordSchema = MaintainableRecordSchema.extend({
 })
 export const MixedRecordSchema = MaintainableRecordSchema
 export const DomainsIpsRecordSchema = MaintainableRecordSchema
+export const ThreatIntelligenceRecordSchema = MaintainableRecordSchema
 export const IndexedInternetRecordSchema = RecordBaseSchema
 
 export const SocialNetworksRecordSchema = MaintainableRecordSchema.extend({
@@ -176,5 +177,15 @@ export const DomainsIpsFileSchema = z
 			categories: CategoryMetadataSchema,
 		}),
 		data: z.array(DomainsIpsRecordSchema),
+	})
+	.superRefine(categoriesRefine)
+
+export const ThreatIntelligenceFileSchema = z
+	.object({
+		$schema: z.string().optional(),
+		meta: z.object({
+			categories: CategoryMetadataSchema,
+		}),
+		data: z.array(ThreatIntelligenceRecordSchema),
 	})
 	.superRefine(categoriesRefine)

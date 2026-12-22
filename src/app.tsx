@@ -8,6 +8,7 @@ import SocialNetworksPage from './pages/social-networks'
 import MixedPage from './pages/mixed'
 import SearchEnginesPage from './pages/search-engines'
 import DomainsIpsPage from './pages/domains-ips'
+import ThreatIntelligencePage from './pages/threat-intelligence'
 import { useSectionData } from './hooks/useSectionData'
 import {
 	ArchiveBoxIcon,
@@ -17,6 +18,7 @@ import {
 	EyeSlashIcon,
 	GlobeAltIcon,
 	MagnifyingGlassIcon,
+	ShieldExclamationIcon,
 	Squares2X2Icon,
 	UserGroupIcon,
 } from '@heroicons/react/24/outline'
@@ -65,6 +67,11 @@ const CATEGORIES = [
 		icon: ComputerDesktopIcon,
 	},
 	{
+		name: 'Threat intelligence',
+		path: '/threat-intelligence',
+		icon: ShieldExclamationIcon,
+	},
+	{
 		name: 'Mixed',
 		path: '/mixed',
 		icon: Squares2X2Icon,
@@ -91,6 +98,10 @@ function App(): React.ReactElement {
 						<Route path="/social-networks" element={<SocialNetworksPage />} />
 						<Route path="/search-engines" element={<SearchEnginesPage />} />
 						<Route path="/domains-ips" element={<DomainsIpsPage />} />
+						<Route
+							path="/threat-intelligence"
+							element={<ThreatIntelligencePage />}
+						/>
 						<Route path="/mixed" element={<MixedPage />} />
 						<Route path="*" element={<NotFoundPage />} />
 					</Routes>
@@ -115,7 +126,7 @@ function Home() {
 			<p className="mb-6">
 				Welcome to the open website, which presents a comparative analysis of
 				OSINT tools and services for data collection and analysis. The resources
-				are organized into 8 categories, with options to filter individual tools
+				are organized into 9 categories, with options to filter individual tools
 				by their functionality. Since this field is constantly evolving, we
 				welcome your contributions to help us keep the catalog up to date.
 			</p>
