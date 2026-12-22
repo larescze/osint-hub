@@ -73,6 +73,7 @@
 			"accessibility": true,
 			"accessibility_note": "Paid or restricted access",
 			"API": true,
+			"API_note": "free accounts have a limited API plan",
 			"services": true,
 			"CVE": true,
 			"CVE_note": "Paid or restricted access",
@@ -81,7 +82,7 @@
 		{
 			"name": "Censys",
 			"categories": ["IP", "D", "GEO", "OS", "P", "SV", "V", "C"],
-			"link": "https://search.censys.io/",
+			"link": "https://platform.censys.io/home",
 			"open_source": false,
 			"accessibility": true,
 			"accessibility_note": "Paid or restricted access",
@@ -174,7 +175,7 @@
 			"categories": ["IP", "GEO", "OS", "P", "V", "ISP", "H", "SV", "T", "D"],
 			"link": "https://odin.io/",
 			"open_source": false,
-			"accessibility": false,
+			"accessibility": true,
 			"accessibility_note": "Paid or restricted access",
 			"API": true,
 			"API_note": "Paid or restricted access",
@@ -195,7 +196,7 @@
 		},
 		{
 			"name": "ARIN",
-			"categories": ["IP", "ISP" , "+"],
+			"categories": ["IP", "ISP", "+"],
 			"link": "https://www.arin.net/",
 			"open_source": true,
 			"accessibility": true,
@@ -203,6 +204,19 @@
 			"services": false,
 			"CVE": false,
 			"description": "A non-profit, regional internet registry that provides public access to IP address, Autonomous System Number (ASN), and network ownership records for North America."
+		},
+		{
+			"name": "Criminal IP",
+			"categories": ["IP", "D", "GEO", "P", "SV", "V", "C", "T", "ISP"],
+			"link": "https://www.criminalip.io/",
+			"open_source": false,
+			"accessibility": true,
+			"accessibility_note": "Paid or restricted access",
+			"API": true,
+			"API_note": "Paid or restricted access",
+			"services": true,
+			"CVE": true,
+			"description": "CTI search engine for internet-exposed assets with risk scoring"
 		}
 	]
 }

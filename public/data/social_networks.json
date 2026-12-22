@@ -613,17 +613,6 @@
 			"description": "Paid social media engagement service"
 		},
 		{
-			"name": "dumpor",
-			"categories": ["PI", "PMC", "AUD"],
-			"link": "https://dumpor.io/",
-			"social_networks": ["Multiple platforms"],
-			"open_source": false,
-			"accessibility": true,
-			"API": false,
-			"maintained": true,
-			"description": "IG viewer and data collector"
-		},
-		{
 			"name": "Toolzu",
 			"categories": ["PMC", "AUD"],
 			"link": "https://toolzu.com/downloader/instagram/",
@@ -915,7 +904,7 @@
 			"description": "Lets you view public Instagram profiles anonymously, including posts, captions, hashtags, and basic engagement stats."
 		},
 		{
-			"name": "Inflact Instagram Profile Viewer",
+			"name": "Dumpor",
 			"categories": ["PMC", "PI", "S", "GEO", "AUD"],
 			"link": "https://dumpor.io/",
 			"social_networks": ["Instagram"],
