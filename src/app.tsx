@@ -78,6 +78,19 @@ const CATEGORIES = [
 	},
 ] satisfies NavbarCategory[]
 
+// Keep in sync with the "How to cite" section in README.md
+const BIBTEX = String.raw`@article{lazarov2026osint,
+  title     = {Comparative analysis of {OSINT} tools, techniques, and legal aspects},
+  author    = {Lazarov, Willi and Moravec, Vojtech and Loutocky, Pavel and Vostoupal, Jakub and Martinasek, Zdenek},
+  journal   = {Computers \& Security},
+  volume    = {168},
+  pages     = {104938},
+  year      = {2026},
+  issn      = {0167-4048},
+  publisher = {Elsevier},
+  doi       = {10.1016/j.cose.2026.104938}
+}`
+
 function App(): React.ReactElement {
 	return (
 		<>
@@ -134,8 +147,8 @@ function Home() {
 			<p className="mb-3">
 				The results of the comparative analysis are part of the research paper
 				entitled “Comparative analysis of OSINT tools, techniques, and legal
-				aspects”, which is currently under review in the journal Computers &
-				Security. The preprint is available at{' '}
+				aspects”, published in the journal Computers & Security. The paper is
+				available at{' '}
 				<a
 					href="https://doi.org/10.1016/j.cose.2026.104938"
 					className="font-medium underline"
@@ -234,6 +247,29 @@ function Home() {
 					<li>Commit your changes and open a Pull Request</li>
 				</ol>
 			</div>
+			<h2 className="text-2xl font-bold mb-2">How to cite</h2>
+			<p className="mb-3">
+				If you use or build upon the materials, please use the cite block or
+				BibTeX entry below to cite the original paper (not only this web link).
+			</p>
+			<p className="mb-3">
+				LAZAROV, Willi; MORAVEC, Vojtech; LOUTOCKY, Pavel; VOSTOUPAL, Jakub and
+				MARTINASEK, Zdenek. Comparative analysis of OSINT tools, techniques, and
+				legal aspects. Computers & Security. 2026, vol. 168, article no. 104938.
+				ISSN 0167-4048. Available from:{' '}
+				<a
+					href="https://doi.org/10.1016/j.cose.2026.104938"
+					className="font-medium underline"
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					https://doi.org/10.1016/j.cose.2026.104938
+				</a>
+				.
+			</p>
+			<pre className="mb-6 p-4 overflow-x-auto text-sm bg-slate-100 rounded ring-1 ring-slate-300">
+				<code>{BIBTEX}</code>
+			</pre>
 			<Link
 				to="/indexed-internet"
 				className="block w-fit block w-full max-w-5xl"
