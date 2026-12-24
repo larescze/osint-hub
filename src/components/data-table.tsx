@@ -15,11 +15,15 @@ import Note from './note'
 import {
 	ArrowTopRightOnSquareIcon,
 	ExclamationCircleIcon,
-	MagnifyingGlassIcon,
 } from '@heroicons/react/24/outline'
 import { twMerge } from 'tailwind-merge'
 import FiltersPanel from './filters-panel'
-import { useFullTextSearch } from '../hooks/useFullTextSearch'
+import TableHeader from './table-header'
+import {
+	getCellValue,
+	normalizeStatus,
+	useTableFilters,
+} from '../hooks/useTableFilters'
 
 type ColumnType = 'text' | 'link' | 'tags' | 'status' | 'array'
 
@@ -33,7 +37,6 @@ export type DataColumnSpec<T extends object> = {
 	accessorKey?: keyof T
 	accessorFn?: (row: T) => unknown
 	sortable?: boolean
-	statusOrder?: Record<'yes' | 'no' | 'na', number>
 	// link-specific
 	linkHrefKey?: keyof T
 	linkHrefAccessor?: (row: T) => string | null | undefined
@@ -51,21 +54,6 @@ export type DataTableProps<T extends object> = {
 	scrollContainerSelector?: string // CSS selector for scroll container that affects header position (defaults to 'main')
 	initialSorting?: SortingState
 	onSortingChange?: (sorting: SortingState) => void
-	// When both are provided, a category tag filter is shown in the header
-	selectedCategories?: Set<string> // uppercase codes
-	onSelectedCategoriesChange?: (next: Set<string>) => void
-}
-
-const DEFAULT_STATUS_ORDER: Record<'yes' | 'no' | 'na', number> = {
-	yes: 0,
-	no: 1,
-	na: 2,
-}
-
-function normalizeStatus(value: StatusValue): 'yes' | 'no' | 'na' {
-	if (value === true) return 'yes'
-	if (value === false) return 'no'
-	return 'na'
 }
 
 // A source is treated as non-functional only when `functional` is explicitly false.
@@ -83,13 +71,18 @@ export default function DataTable<T extends object>(props: DataTableProps<T>) {
 		scrollContainerSelector = 'main',
 		initialSorting = [],
 		onSortingChange,
-		selectedCategories,
-		onSelectedCategoriesChange,
 	} = props
 	const columnHelper = createColumnHelper<T>()
 
 	const [sorting, setSorting] = useState<SortingState>(initialSorting)
-	const { searchQuery, setSearchQuery, filteredData } = useFullTextSearch(data)
+	const {
+		searchQuery,
+		setSearchQuery,
+		filters,
+		hasActiveFilters,
+		clearFilters,
+		filteredData,
+	} = useTableFilters(data, specs, categoryMeta)
 	const headerRef = useRef<HTMLTableSectionElement | null>(null)
 	const stickyHeaderRef = useRef<HTMLDivElement | null>(null)
 	const tableContainerRef = useRef<HTMLDivElement | null>(null)
@@ -131,53 +124,19 @@ export default function DataTable<T extends object>(props: DataTableProps<T>) {
 		return specs.map((spec) => {
 			const headerNode = spec.header ?? spec.headerLabel ?? spec.id
 
-			// Derive common accessor
-			const accessor = spec.accessorFn
-				? (row: T) => spec.accessorFn?.(row)
-				: spec.accessorKey
-					? (row: T) =>
-							(row as unknown as { [key: string]: unknown })[
-								spec.accessorKey as string
-							]
-					: (row: T) => (row as unknown as { [key: string]: unknown })[spec.id]
+			// Yes/No columns sort by Yes, list columns by the number of items. Both
+			// start descending (Yes / most items first), the rest alphabetically.
+			const isStatus = spec.type === 'status'
+			const isList = spec.type === 'tags' || spec.type === 'array'
+			const sortValue = (value: unknown) =>
+				isStatus ? Number(value) : (value as unknown[]).length
 
-			// sortingFn per type
-			let sortingFn: ColumnDef<T, unknown>['sortingFn'] = 'alphanumeric'
-			let enableSorting = true
-			if (spec.sortable === false) enableSorting = false
-
-			if (spec.type === 'tags') {
-				enableSorting = false
-				sortingFn = undefined
-			} else if (spec.type === 'status') {
-				const orderMap = spec.statusOrder ?? DEFAULT_STATUS_ORDER
-				sortingFn = (rowA, rowB) => {
-					const a = normalizeStatus(accessor(rowA.original) as StatusValue)
-					const b = normalizeStatus(accessor(rowB.original) as StatusValue)
-
-					return orderMap[a] - orderMap[b]
-				}
-			} else if (spec.type === 'link') {
-				sortingFn = 'alphanumeric'
-			} else {
-				sortingFn = 'alphanumeric'
-			}
-
-			return columnHelper.accessor((row) => accessor(row), {
+			return columnHelper.accessor((row) => getCellValue(spec, row), {
 				id: spec.id,
 				header: () => (
 					<button
 						type="button"
-						className={twMerge(
-							`px-6 h-[40px] uppercase ${
-								spec.type === 'tags'
-									? 'text-left w-full'
-									: spec.type === 'status'
-										? 'text-center'
-										: 'text-center'
-							}`,
-							spec.headerClassName,
-						)}
+						className={twMerge('h-[40px] uppercase', spec.headerClassName)}
 					>
 						{headerNode}
 					</button>
@@ -331,11 +290,17 @@ export default function DataTable<T extends object>(props: DataTableProps<T>) {
 						}
 					}
 				},
-				enableSorting,
-				sortingFn,
+				enableSorting: spec.sortable,
+				sortDescFirst: isStatus || isList,
+				sortUndefined: 'last',
+				sortingFn:
+					isStatus || isList
+						? (rowA, rowB, id) =>
+								sortValue(rowA.getValue(id)) - sortValue(rowB.getValue(id))
+						: 'alphanumeric',
 			})
 		})
-	}, [specs])
+	}, [specs, categoryMeta])
 
 	const specById = useMemo(() => {
 		const map: Record<string, DataColumnSpec<T>> = {}
@@ -362,19 +327,22 @@ export default function DataTable<T extends object>(props: DataTableProps<T>) {
 	// active column sort. `filter` is stable, so ordering within each group
 	// (i.e. the user's chosen sort) is preserved.
 	const sortedRows = table.getRowModel().rows
-	const orderedRows = [
-		...sortedRows.filter((r) => !isNonFunctional(r.original)),
-		...sortedRows.filter((r) => isNonFunctional(r.original)),
-	]
+	const orderedRows = useMemo(
+		() => [
+			...sortedRows.filter((r) => !isNonFunctional(r.original)),
+			...sortedRows.filter((r) => isNonFunctional(r.original)),
+		],
+		[sortedRows],
+	)
 
 	return (
 		<div className="space-y-4">
 			<FiltersPanel
 				searchQuery={searchQuery}
 				onSearchQueryChange={setSearchQuery}
-				categoryMeta={categoryMeta}
-				selectedCategories={selectedCategories}
-				onSelectedCategoriesChange={onSelectedCategoriesChange}
+				filters={filters}
+				hasActiveFilters={hasActiveFilters}
+				onClearFilters={clearFilters}
 			/>
 			<div className="bg-white rounded-lg shadow border border-gray-200">
 				{stickyHeader && (
@@ -399,32 +367,11 @@ export default function DataTable<T extends object>(props: DataTableProps<T>) {
 									style={{ color: '#111111' }}
 									onClick={header.column.getToggleSortingHandler()}
 								>
-									<div
-										className={`flex items-center space-x-1 ${(() => {
-											const spec = (
-												specById as Record<
-													string,
-													DataColumnSpec<T> | undefined
-												>
-											)[header.column.id as string]
-											return spec?.type === 'status'
-												? 'justify-center'
-												: spec?.type === 'tags'
-													? 'justify-start'
-													: ''
-										})()}`}
-									>
-										{header.isPlaceholder
-											? null
-											: flexRender(
-													header.column.columnDef.header,
-													header.getContext(),
-												)}
-										{{
-											asc: <span style={{ color: '#111111' }}>↑</span>,
-											desc: <span style={{ color: '#111111' }}>↓</span>,
-										}[header.column.getIsSorted() as string] ?? null}
-									</div>
+									<TableHeader
+										header={header}
+										centered={specById[header.column.id].type === 'status'}
+										filter={filters.find((f) => f.id === header.column.id)}
+									/>
 								</div>
 							))}
 						</div>
@@ -446,32 +393,12 @@ export default function DataTable<T extends object>(props: DataTableProps<T>) {
 											style={{ color: '#111111' }}
 											onClick={header.column.getToggleSortingHandler()}
 										>
-											<div
-												className={`flex items-center space-x-1 ${(() => {
-													const spec = (
-														specById as Record<
-															string,
-															DataColumnSpec<T> | undefined
-														>
-													)[header.column.id as string]
-													return spec?.type === 'status'
-														? 'justify-center'
-														: spec?.type === 'tags'
-															? 'justify-start'
-															: ''
-												})()}`}
-											>
-												{header.isPlaceholder
-													? null
-													: flexRender(
-															header.column.columnDef.header,
-															header.getContext(),
-														)}
-												{{
-													asc: <span style={{ color: '#111111' }}>↑</span>,
-													desc: <span style={{ color: '#111111' }}>↓</span>,
-												}[header.column.getIsSorted() as string] ?? null}
-											</div>
+											<TableHeader
+												header={header}
+												centered={specById[header.column.id].type === 'status'}
+												filter={filters.find((f) => f.id === header.column.id)}
+												measureOnly
+											/>
 										</th>
 									))}
 								</tr>
@@ -492,7 +419,7 @@ export default function DataTable<T extends object>(props: DataTableProps<T>) {
 										let extraStyle: Record<string, unknown> | undefined =
 											undefined
 										if (spec?.type === 'text') {
-											const v = cell.getValue() as unknown
+											const v = cell.getValue()
 											const length =
 												typeof v === 'string'
 													? v.length

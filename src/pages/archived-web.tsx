@@ -1,7 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import DataTable, { type DataColumnSpec } from '../components/data-table'
 import PageLayout from '../components/page-layout'
-import CategoryFilterPopover from '../components/category-filter-popover'
 import { useSectionData } from '../hooks/useSectionData'
 import type z from 'zod'
 import type { ArchivedWebRecordSchema } from '../../types/schema'
@@ -14,19 +13,6 @@ export default function ArchivedWebPage() {
 
 	const records: ArchivedWebRecord[] = data?.data || []
 	const categoryMeta = data?.meta?.categories || {}
-
-	const [selectedCategoriesUpper, setSelectedCategoriesUpper] = useState<
-		Set<string>
-	>(new Set())
-
-	const filteredRecords = useMemo(() => {
-		if (selectedCategoriesUpper.size === 0) return records
-		return records.filter((r) =>
-			r.categories?.some((c) =>
-				selectedCategoriesUpper.has(String(c).toUpperCase()),
-			),
-		)
-	}, [records, selectedCategoriesUpper])
 
 	const columns = useMemo<DataColumnSpec<ArchivedWebRecord>[]>(() => {
 		return [
@@ -41,16 +27,7 @@ export default function ArchivedWebPage() {
 				id: 'categories',
 				type: 'tags',
 				accessorKey: 'categories',
-				sortable: false,
-				headerClassName: 'px-0 h-auto',
-				header: (
-					<CategoryFilterPopover
-						label="Categories"
-						categoryMeta={categoryMeta}
-						selected={selectedCategoriesUpper}
-						onChange={setSelectedCategoriesUpper}
-					/>
-				),
+				headerLabel: 'Categories',
 			},
 			{
 				id: 'open_source',
@@ -80,7 +57,7 @@ export default function ArchivedWebPage() {
 				sortable: false,
 			},
 		]
-	}, [categoryMeta, selectedCategoriesUpper])
+	}, [])
 
 	if (loading) {
 		return (
@@ -121,9 +98,7 @@ export default function ArchivedWebPage() {
 			subtitle="Resources for exploring web archives"
 		>
 			<DataTable<ArchivedWebRecord>
-				data={filteredRecords}
-				selectedCategories={selectedCategoriesUpper}
-				onSelectedCategoriesChange={setSelectedCategoriesUpper}
+				data={records}
 				columns={columns}
 				categoryMeta={categoryMeta}
 				stickyHeader

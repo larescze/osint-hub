@@ -1,7 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import DataTable, { type DataColumnSpec } from '../components/data-table'
 import PageLayout from '../components/page-layout'
-import CategoryFilterPopover from '../components/category-filter-popover'
 import { useSectionData } from '../hooks/useSectionData'
 import type z from 'zod'
 import type { DevicesRecordSchema } from '../../types/schema'
@@ -14,19 +13,6 @@ export default function NetworkDevicesPage() {
 
 	const records: NetworkDevicesRecord[] = data?.data || []
 	const categoryMeta = data?.meta?.categories || {}
-
-	const [selectedCategoriesUpper, setSelectedCategoriesUpper] = useState<
-		Set<string>
-	>(new Set())
-
-	const filteredRecords = useMemo(() => {
-		if (selectedCategoriesUpper.size === 0) return records
-		return records.filter((r) =>
-			r.categories?.some((c) =>
-				selectedCategoriesUpper.has(String(c).toUpperCase()),
-			),
-		)
-	}, [records, selectedCategoriesUpper])
 
 	const columns = useMemo<DataColumnSpec<NetworkDevicesRecord>[]>(() => {
 		return [
@@ -41,16 +27,7 @@ export default function NetworkDevicesPage() {
 				id: 'categories',
 				type: 'tags',
 				accessorKey: 'categories',
-				sortable: false,
-				headerClassName: 'px-0 h-auto',
-				header: (
-					<CategoryFilterPopover
-						label="Categories"
-						categoryMeta={categoryMeta}
-						selected={selectedCategoriesUpper}
-						onChange={setSelectedCategoriesUpper}
-					/>
-				),
+				headerLabel: 'Categories',
 			},
 			{
 				id: 'open_source',
@@ -94,7 +71,7 @@ export default function NetworkDevicesPage() {
 				sortable: false,
 			},
 		]
-	}, [categoryMeta, selectedCategoriesUpper])
+	}, [])
 
 	if (loading) {
 		return (
@@ -135,9 +112,7 @@ export default function NetworkDevicesPage() {
 			subtitle="Devices discovery, services exposure and CVE sources"
 		>
 			<DataTable<NetworkDevicesRecord>
-				data={filteredRecords}
-				selectedCategories={selectedCategoriesUpper}
-				onSelectedCategoriesChange={setSelectedCategoriesUpper}
+				data={records}
 				columns={columns}
 				categoryMeta={categoryMeta}
 				stickyHeader
