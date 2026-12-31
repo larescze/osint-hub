@@ -132,7 +132,7 @@
 			"categories": ["PMC", "PI", "GEO", "AUD", "O"],
 			"link": "https://graph.tips/",
 			"social_networks": ["Facebook"],
-			"open_source": true,
+			"open_source": false,
 			"accessibility": true,
 			"API": false,
 			"maintained": false,
@@ -233,7 +233,20 @@
 			"name": "Followerwonk.com",
 			"categories": ["PI", "S", "GEO"],
 			"link": "https://followerwonk.com/",
-			"social_networks": ["Multiple platforms"],
+			"social_networks": [
+				"X/Twitter",
+				"Bluesky",
+				"Mastodon",
+				"Pixelfed",
+				"Threads",
+				"Facebook",
+				"Instagram",
+				"LinkedIn",
+				"Pinterest",
+				"TikTok",
+				"YouTube",
+				"Tumblr"
+			],
 			"open_source": false,
 			"accessibility": true,
 			"API": false,
@@ -371,7 +384,10 @@
 			"name": "Anilyzer",
 			"categories": ["FBF"],
 			"link": "https://anilyzer.com/",
-			"social_networks": ["Multiple platforms"],
+			"social_networks": [
+				"YouTube",
+				"Vimeo"
+			],
 			"open_source": false,
 			"accessibility": true,
 			"API": false,
@@ -455,7 +471,11 @@
 			"name": "RecruitEm",
 			"categories": ["PI", "G"],
 			"link": "https://recruitin.net/",
-			"social_networks": ["Multiple platforms"],
+			"social_networks": [
+				"LinkedIn",
+				"Xing",
+				"X/Twitter"
+			],
 			"open_source": false,
 			"accessibility": true,
 			"API": false,
@@ -547,7 +567,10 @@
 			"name": "TikTok & Instagram Sorter",
 			"categories": ["PMC", "AUD"],
 			"link": "https://www.ovszon.com/tiktok-instagram-sorter/",
-			"social_networks": ["Multiple platforms"],
+			"social_networks": [
+				"TikTok",
+				"Instagram"
+			],
 			"open_source": false,
 			"accessibility": true,
 			"accessibility_note": "Paid or restricted access",
@@ -604,7 +627,18 @@
 			"name": "Famety",
 			"categories": ["AUD", "B"],
 			"link": "https://www.famety.net/",
-			"social_networks": ["Multiple platforms"],
+			"social_networks": [
+				"Instagram",
+				"TikTok",
+				"X/Twiiter",
+				"YouTube",
+				"FaceBook",
+				"LinkedIn",
+				"SoundCloud",
+				"Spotify",
+				"Twitch",
+				"Telegram"
+			],
 			"open_source": false,
 			"accessibility": true,
 			"accessibility_note": "Paid or restricted access",
@@ -616,7 +650,7 @@
 			"name": "dumpor",
 			"categories": ["PI", "PMC", "AUD"],
 			"link": "https://dumpor.io/",
-			"social_networks": ["Multiple platforms"],
+			"social_networks": ["Instagram"],
 			"open_source": false,
 			"accessibility": true,
 			"API": false,
@@ -721,7 +755,7 @@
 			"categories": ["PI", "PMC", "O", "S"],
 			"link": "https://github.com/pushshift/api",
 			"social_networks": ["Reddit"],
-			"open_source": true,
+			"open_source": false,
 			"accessibility": true,
 			"API": true,
 			"maintained": false,
@@ -900,6 +934,7 @@
 			"accessibility": true,
 			"API": false,
 			"maintained": false,
+			"functional": false,
 			"description": "Builds targeted Facebook searches to help uncover public posts, profiles, groups, events, comments, and discussions."
 		},
 		{
@@ -913,17 +948,6 @@
 			"API": false,
 			"maintained": true,
 			"description": "Lets you view public Instagram profiles anonymously, including posts, captions, hashtags, and basic engagement stats."
-		},
-		{
-			"name": "Inflact Instagram Profile Viewer",
-			"categories": ["PMC", "PI", "S", "GEO", "AUD"],
-			"link": "https://dumpor.io/",
-			"social_networks": ["Instagram"],
-			"open_source": false,
-			"accessibility": true,
-			"API": false,
-			"maintained": true,
-			"description": "Allows users to anonymously view and analyse public Instagram profiles, posts, reels, stories, hashtags, and locations."
 		},
 		{
 			"name": "ExportGram",
