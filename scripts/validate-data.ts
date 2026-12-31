@@ -12,6 +12,7 @@ import {
 	SearchEnginesFileSchema,
 	SocialNetworksFileSchema,
 	DomainsIpsFileSchema,
+	ThreatIntelligenceFileSchema,
 } from '../types/schema'
 
 const __filename = fileURLToPath(import.meta.url)
@@ -50,6 +51,10 @@ function validateData(): void {
 			domains_ips: {
 				path: join(dataDir, 'domains_ips.json'),
 				schema: DomainsIpsFileSchema,
+			},
+			threat_intelligence: {
+				path: join(dataDir, 'threat_intelligence.json'),
+				schema: ThreatIntelligenceFileSchema,
 			},
 			mixed: { path: join(dataDir, 'mixed.json'), schema: MixedFileSchema },
 		} as const

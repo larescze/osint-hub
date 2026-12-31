@@ -49,7 +49,7 @@ export function createCategorySchema(categories: string[]) {
 	return z.enum(categories as [string, ...string[]])
 }
 
-export const RecordBaseSchema = z.object({
+export const RecordBaseSchema = z.strictObject({
 	name: z.string(),
 	categories: z.array(z.string()).nullable(),
 	link: z.string().nullable().optional(),
@@ -77,9 +77,15 @@ export const DevicesRecordSchema = RecordBaseSchema.extend({
 	CVE_note: z.string().optional(),
 })
 
-export const DarknetRecordSchema = MaintainableRecordSchema
+export const DarknetRecordSchema = MaintainableRecordSchema.extend({
+	link_onion: z
+		.string()
+		.regex(/^http:\/\/[a-z2-7]{56}\.onion\/?$/)
+		.optional(),
+})
 export const MixedRecordSchema = MaintainableRecordSchema
 export const DomainsIpsRecordSchema = MaintainableRecordSchema
+export const ThreatIntelligenceRecordSchema = MaintainableRecordSchema
 export const IndexedInternetRecordSchema = RecordBaseSchema
 
 export const SocialNetworksRecordSchema = MaintainableRecordSchema.extend({
@@ -171,5 +177,15 @@ export const DomainsIpsFileSchema = z
 			categories: CategoryMetadataSchema,
 		}),
 		data: z.array(DomainsIpsRecordSchema),
+	})
+	.superRefine(categoriesRefine)
+
+export const ThreatIntelligenceFileSchema = z
+	.object({
+		$schema: z.string().optional(),
+		meta: z.object({
+			categories: CategoryMetadataSchema,
+		}),
+		data: z.array(ThreatIntelligenceRecordSchema),
 	})
 	.superRefine(categoriesRefine)
