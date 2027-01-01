@@ -1131,6 +1131,18 @@
 			"API_note": "1,000 free credits on signup, no card, then paid plans or credit packs",
 			"maintained": true,
 			"description": "An API for public profiles and posts from TikTok, YouTube, X, Threads, Bluesky, Pinterest, Telegram and other networks, plus TikTok and YouTube comments and transcripts. Free viewer pages for single lookups."
+		},
+		{
+			"name": "Unduhku",
+			"categories": ["AUD"],
+			"link": "https://unduhku.com/",
+			"social_networks": ["TikTok"],
+			"open_source": false,
+			"accessibility": true,
+			"accessibility_note": "Free, no account or app needed",
+			"API": false,
+			"maintained": true,
+			"description": "Browser-based downloader for public TikTok videos (watermark-free or muted MP4), MP3/M4A audio and Photo Mode slides; Indonesian interface."
 		}
 	]
 }
