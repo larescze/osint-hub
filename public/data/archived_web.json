@@ -21,7 +21,7 @@
 			"name": "Internet Archive",
 			"categories": ["A", "B"],
 			"link": "https://web.archive.org/",
-			"open_source": true,
+			"open_source": false,
 			"accessibility": true,
 			"API": true,
 			"API_note": "Public APIs available",
@@ -38,6 +38,16 @@
 			"description": "View archived versions of websites"
 		},
 		{
+			"name": "Anna's Archive",
+			"categories": ["B"],
+			"link": "https://annas-archive.gl",
+			"open_source": true,
+			"accessibility": true,
+			"API": true,
+			"functional": false,
+			"description": "Repository of books, papers, and magazines"
+		},
+		{
 			"name": "CachedView.com",
 			"categories": ["A"],
 			"link": "https://cachedview.com",
@@ -45,15 +55,6 @@
 			"accessibility": true,
 			"API": false,
 			"description": "Cached pages from Archive.org"
-		},
-		{
-			"name": "Anna's Archive",
-			"categories": ["B"],
-			"link": "https://annas-archive.gl",
-			"open_source": true,
-			"accessibility": true,
-			"API": true,
-			"description": "Repository of books, papers, and magazines"
 		},
 		{
 			"name": "Waybackpack",
