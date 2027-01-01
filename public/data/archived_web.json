@@ -38,6 +38,16 @@
 			"description": "View archived versions of websites"
 		},
 		{
+			"name": "Anna's Archive",
+			"categories": ["B"],
+			"link": "https://annas-archive.gl",
+			"open_source": true,
+			"accessibility": true,
+			"API": true,
+			"functional": false,
+			"description": "Repository of books, papers, and magazines"
+		},
+		{
 			"name": "CachedView.com",
 			"categories": ["A"],
 			"link": "https://cachedview.com",
