@@ -647,15 +647,15 @@
 			"description": "Paid social media engagement service"
 		},
 		{
-			"name": "dumpor",
-			"categories": ["PI", "PMC", "AUD"],
+			"name": "Dumpor",
+			"categories": ["PMC", "PI", "S", "AUD"],
 			"link": "https://dumpor.io/",
 			"social_networks": ["Instagram"],
 			"open_source": false,
 			"accessibility": true,
 			"API": false,
 			"maintained": true,
-			"description": "IG viewer and data collector"
+			"description": "Allows users to anonymously view and analyse public Instagram profiles, posts, reels, stories, hashtags, and locations."
 		},
 		{
 			"name": "Toolzu",
