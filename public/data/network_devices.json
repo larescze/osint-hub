@@ -204,6 +204,19 @@
 			"services": false,
 			"CVE": false,
 			"description": "A non-profit, regional internet registry that provides public access to IP address, Autonomous System Number (ASN), and network ownership records for North America."
+		},
+		{
+			"name": "Criminal IP",
+			"categories": ["IP", "D", "GEO", "P", "SV", "V", "C", "T", "ISP"],
+			"link": "https://www.criminalip.io/",
+			"open_source": false,
+			"accessibility": true,
+			"accessibility_note": "Paid or restricted access",
+			"API": true,
+			"API_note": "Paid or restricted access",
+			"services": true,
+			"CVE": true,
+			"description": "CTI search engine for internet-exposed assets with risk scoring"
 		}
 	]
 }
