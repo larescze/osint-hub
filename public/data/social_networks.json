@@ -655,7 +655,7 @@
 			"accessibility": true,
 			"API": false,
 			"maintained": true,
-			"description": "Allows users to anonymously view and analyse public Instagram profiles, posts, reels, stories, hashtags, and locations."
+			"description": "Allows users to anonymously view and analyse public Instagram profiles, posts, reels, stories, hashtags."
 		},
 		{
 			"name": "Toolzu",
